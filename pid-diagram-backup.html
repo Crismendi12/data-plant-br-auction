@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BR Auction Intel — P&ID Diagram</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; background: #F8F8F6; color: #0D0D0D; }
+
+.header { background: #0D0D0D; padding: 24px 36px; }
+.header h1 { color: #fff; font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.5px; }
+.header h1 span { color: #F97316; }
+.header .subtitle { color: #888; font-size: 13px; margin-top: 4px; }
+.header .meta { color: #555; font-size: 11px; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase; }
+
+.legend { display: flex; gap: 24px; padding: 16px 36px; background: #fff; border-bottom: 1px solid #E8E8E2; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #555; }
+.legend-line { width: 28px; height: 3px; border-radius: 2px; }
+.legend-line.raw { background: #2563EB; }
+.legend-line.enriched { background: #F97316; }
+.legend-line.ai { background: #8B5CF6; }
+.legend-line.output { background: #059669; }
+.legend-line.feedback { background: #DC2626; border-top: 2px dashed #DC2626; height: 0; }
+
+.diagram-wrap { padding: 24px 36px; overflow-x: auto; }
+svg { display: block; margin: 0 auto; }
+
+.zone-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+.eq-box { cursor: pointer; transition: filter 0.2s; }
+.eq-box:hover rect.eq-rect { stroke-width: 2.5; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.15)); }
+.eq-rect { fill: #fff; stroke: #333; stroke-width: 1.5; rx: 8; ry: 8; }
+.eq-tag { font-size: 10px; font-weight: 700; font-family: 'SF Mono', monospace; fill: #F97316; }
+.eq-name { font-size: 13px; font-weight: 600; fill: #0D0D0D; }
+.eq-platform { font-size: 10px; fill: #888; }
+
+.stream { fill: none; stroke-width: 2; }
+.stream-raw { stroke: #2563EB; }
+.stream-enriched { stroke: #F97316; }
+.stream-ai { stroke: #8B5CF6; }
+.stream-output { stroke: #059669; }
+.stream-feedback { stroke: #DC2626; stroke-dasharray: 6,4; stroke-width: 1.5; }
+.stream-label { font-size: 9px; font-weight: 700; fill: #555; }
+
+.inst-circle { fill: #fff; stroke: #333; stroke-width: 1; }
+.inst-label { font-size: 8px; font-weight: 700; text-anchor: middle; fill: #333; }
+
+.tooltip-box { position: fixed; background: #0D0D0D; color: #fff; padding: 14px 18px; border-radius: 8px; font-size: 12px; max-width: 320px; pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100; line-height: 1.6; }
+.tt-tag { color: #F97316; font-weight: 700; font-size: 11px; letter-spacing: 1px; }
+.tt-name { font-size: 14px; font-weight: 600; margin: 4px 0 8px; }
+.tt-row { color: #aaa; }
+.tt-row strong { color: #ccc; }
+
+.tables-section { padding: 24px 36px; }
+.tables-section h2 { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 32px 0 12px; color: #333; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 24px; font-size: 12px; }
+th { background: #111; color: #fff; padding: 10px 14px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+td { padding: 10px 14px; border-bottom: 1px solid #E8E8E2; }
+tr:hover td { background: #F5F5F0; }
+.color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.footer { background: #0D0D0D; padding: 16px 36px; text-align: center; }
+.footer p { color: #555; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>DATA <span>PLANT</span> — BR Auction Intel</h1>
+  <div class="subtitle">Brazilian Real Estate Auction Intelligence Platform</div>
+  <div class="meta">P&ID Rev. 01 | April 2026 | Cristian Mendivelso</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-line raw"></div> Raw Data (S1-S3)</div>
+  <div class="legend-item"><div class="legend-line enriched"></div> Enriched Data (S4-S7)</div>
+  <div class="legend-item"><div class="legend-line ai"></div> AI Processing (S8-S10)</div>
+  <div class="legend-item"><div class="legend-line output"></div> Output/Delivery (S11-S13)</div>
+  <div class="legend-item"><div class="legend-line feedback"></div> Feedback/Control (FB-1)</div>
+</div>
+
+<div class="diagram-wrap">
+<svg viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg" width="1280" height="620">
+
+  <!-- Zone backgrounds -->
+  <rect x="10" y="10" width="240" height="600" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1" opacity="0.5"/>
+  <rect x="260" y="10" width="280" height="600" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1" opacity="0.5"/>
+  <rect x="550" y="10" width="280" height="600" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1" opacity="0.5"/>
+  <rect x="840" y="10" width="430" height="600" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1" opacity="0.5"/>
+
+  <!-- Zone labels -->
+  <text x="130" y="36" text-anchor="middle" class="zone-label" fill="#2563EB">A: FEED SOURCES</text>
+  <text x="400" y="36" text-anchor="middle" class="zone-label" fill="#F97316">B: ENRICHMENT</text>
+  <text x="690" y="36" text-anchor="middle" class="zone-label" fill="#8B5CF6">C: INTELLIGENCE</text>
+  <text x="1055" y="36" text-anchor="middle" class="zone-label" fill="#059669">D: DELIVERY</text>
+
+  <!-- SECTION A: FEEDS -->
+  <g class="eq-box" data-tag="F-101" data-name="Auction House Scraper" data-platform="Firecrawl / Python" data-input="Mega Leiloes, Super Bid, Sodre Santoro websites" data-output="Property listings: price, location, praca round, photos, auction date" data-capacity="~500 listings/day across 3 sites" data-cost="Firecrawl Pro ~$19/mo">
+    <rect class="eq-rect" x="30" y="60" width="200" height="80"/>
+    <text class="eq-tag" x="42" y="80">F-101</text>
+    <text class="eq-name" x="130" y="100" text-anchor="middle">Auction Houses</text>
+    <text class="eq-platform" x="130" y="118" text-anchor="middle">Mega Leiloes / Super Bid / Sodre</text>
+  </g>
+
+  <g class="eq-box" data-tag="F-102" data-name="Bank Listings Scraper" data-platform="Firecrawl / Python" data-input="Caixa Economica, Banco do Brasil, Itau, Santander property pages" data-output="Bank-owned properties: price, location, property type, condition" data-capacity="~200 listings/day across 4 banks" data-cost="Included in Firecrawl plan">
+    <rect class="eq-rect" x="30" y="200" width="200" height="80"/>
+    <text class="eq-tag" x="42" y="220">F-102</text>
+    <text class="eq-name" x="130" y="240" text-anchor="middle">Bank Direct Sales</text>
+    <text class="eq-platform" x="130" y="258" text-anchor="middle">Caixa / BB / Itau / Santander</text>
+  </g>
+
+  <g class="eq-box" data-tag="F-103" data-name="Bankruptcy Filings Monitor" data-platform="Firecrawl + RSS" data-input="Diario Oficial, local news RSS feeds" data-output="Chapter 11 property listings: court order, property details, deadlines" data-capacity="~50 filings/week" data-cost="Included in Firecrawl plan">
+    <rect class="eq-rect" x="30" y="340" width="200" height="80"/>
+    <text class="eq-tag" x="42" y="360">F-103</text>
+    <text class="eq-name" x="130" y="380" text-anchor="middle">Bankruptcy Filings</text>
+    <text class="eq-platform" x="130" y="398" text-anchor="middle">Diario Oficial / News</text>
+  </g>
+
+  <!-- SECTION B: ENRICHMENT -->
+  <g class="eq-box" data-tag="E-201" data-name="Property Data Normalizer" data-platform="Python Script" data-input="Raw listings from F-101, F-102, F-103 in different formats" data-output="Unified property records: address, price, sqm, type, source, praca, status" data-capacity="~750 records/day" data-cost="Free (self-hosted)">
+    <rect class="eq-rect" x="280" y="80" width="240" height="70"/>
+    <text class="eq-tag" x="292" y="100">E-201</text>
+    <text class="eq-name" x="400" y="118" text-anchor="middle">Property Normalizer</text>
+    <text class="eq-platform" x="400" y="133" text-anchor="middle">Python — unified schema</text>
+  </g>
+
+  <g class="eq-box" data-tag="E-202" data-name="Market Comparables" data-platform="QuintoAndar / Agent Sites" data-input="Normalized property address + type" data-output="Comparable sales: avg price/sqm in region, days on market, trend" data-capacity="~100 lookups/day" data-cost="TBD — check QuintoAndar API access">
+    <rect class="eq-rect" x="280" y="200" width="240" height="70"/>
+    <text class="eq-tag" x="292" y="220">E-202</text>
+    <text class="eq-name" x="400" y="238" text-anchor="middle">Market Comparables</text>
+    <text class="eq-platform" x="400" y="253" text-anchor="middle">QuintoAndar / Agent sites</text>
+  </g>
+
+  <g class="eq-box" data-tag="E-203" data-name="Cartorio Transaction History" data-platform="Cartorio API / Scraper" data-input="Property registration number or address" data-output="Transaction history: past sale prices, ownership chain, liens, encumbrances" data-capacity="~50 lookups/day" data-cost="TBD — explore free trial options">
+    <rect class="eq-rect" x="280" y="320" width="240" height="70"/>
+    <text class="eq-tag" x="292" y="340">E-203</text>
+    <text class="eq-name" x="400" y="358" text-anchor="middle">Cartorio Registry</text>
+    <text class="eq-platform" x="400" y="373" text-anchor="middle">Notary records — tx history</text>
+  </g>
+
+  <g class="eq-box" data-tag="E-204" data-name="City Development Intel" data-platform="Municipal Sites / PDFs" data-input="Property location (lat/lng or neighborhood)" data-output="Nearby planned infrastructure: roads, malls, metro, zoning changes" data-capacity="Updated weekly per municipality" data-cost="Free (public data)">
+    <rect class="eq-rect" x="280" y="440" width="240" height="70"/>
+    <text class="eq-tag" x="292" y="460">E-204</text>
+    <text class="eq-name" x="400" y="478" text-anchor="middle">City Dev Plans</text>
+    <text class="eq-platform" x="400" y="493" text-anchor="middle">Municipal plans — alpha source</text>
+  </g>
+
+  <!-- SECTION C: INTELLIGENCE -->
+  <g class="eq-box" data-tag="I-301" data-name="Asset Qualifier" data-platform="Python + Rules Engine" data-input="Enriched property records with comps and dev plans" data-output="Qualified assets: pass/fail on price range (100K-1M), type (commercial/residential), strategy (hold/flip)" data-capacity="All records, real-time" data-cost="Free">
+    <rect class="eq-rect" x="570" y="80" width="240" height="80"/>
+    <text class="eq-tag" x="582" y="100">I-301</text>
+    <text class="eq-name" x="690" y="118" text-anchor="middle">Asset Qualifier</text>
+    <text class="eq-platform" x="690" y="136" text-anchor="middle">100K-1M | Comm/Res | Hold/Flip</text>
+  </g>
+
+  <g class="eq-box" data-tag="I-302" data-name="Spread Scorer" data-platform="Python + AI" data-input="Auction price + market comps + cartorio history" data-output="Spread score: % below market, estimated profit margin, confidence level" data-capacity="All qualified assets" data-cost="OpenAI ~$5/mo">
+    <rect class="eq-rect" x="570" y="240" width="240" height="80"/>
+    <text class="eq-tag" x="582" y="260">I-302</text>
+    <text class="eq-name" x="690" y="278" text-anchor="middle">Spread Scorer</text>
+    <text class="eq-platform" x="690" y="296" text-anchor="middle">Purchase vs Market gap analysis</text>
+  </g>
+
+  <g class="eq-box" data-tag="I-303" data-name="Long-term Value Scorer" data-platform="Python + AI" data-input="Property location + city dev plans + market trends" data-output="Hold value score: infrastructure proximity, appreciation forecast, lease potential" data-capacity="All qualified assets" data-cost="Included in OpenAI budget">
+    <rect class="eq-rect" x="570" y="400" width="240" height="80"/>
+    <text class="eq-tag" x="582" y="420">I-303</text>
+    <text class="eq-name" x="690" y="438" text-anchor="middle">Long-term Value</text>
+    <text class="eq-platform" x="690" y="456" text-anchor="middle">Dev plan proximity + trend score</text>
+  </g>
+
+  <!-- SECTION D: DELIVERY -->
+  <g class="eq-box" data-tag="D-401" data-name="Deal Dashboard" data-platform="HTML/CSS/JS + Sheets" data-input="Scored and qualified property records" data-output="Interactive dashboard: filterable deal list, map view, score cards" data-capacity="Unlimited" data-cost="Free (static hosting)">
+    <rect class="eq-rect" x="860" y="80" width="200" height="80"/>
+    <text class="eq-tag" x="872" y="100">D-401</text>
+    <text class="eq-name" x="960" y="118" text-anchor="middle">Deal Dashboard</text>
+    <text class="eq-platform" x="960" y="136" text-anchor="middle">HTML + Sheets backend</text>
+  </g>
+
+  <g class="eq-box" data-tag="D-402" data-name="Hot Deal Alerts" data-platform="Make + Gmail/WhatsApp" data-input="Properties with spread score > 80 or dev plan proximity" data-output="Instant notifications: email or WhatsApp with deal summary + link" data-capacity="~10 alerts/day" data-cost="Make free tier">
+    <rect class="eq-rect" x="860" y="240" width="200" height="80"/>
+    <text class="eq-tag" x="872" y="260">D-402</text>
+    <text class="eq-name" x="960" y="278" text-anchor="middle">Hot Deal Alerts</text>
+    <text class="eq-platform" x="960" y="296" text-anchor="middle">Make + Gmail/WhatsApp</text>
+  </g>
+
+  <g class="eq-box" data-tag="D-403" data-name="Deal Analysis Report" data-platform="OpenAI + PDF" data-input="Single property with all enrichment data" data-output="1-page PDF: property summary, comps, spread analysis, dev plan intel, recommendation" data-capacity="On-demand" data-cost="~$0.02/report">
+    <rect class="eq-rect" x="860" y="400" width="200" height="80"/>
+    <text class="eq-tag" x="872" y="420">D-403</text>
+    <text class="eq-name" x="960" y="438" text-anchor="middle">Deal Report</text>
+    <text class="eq-platform" x="960" y="456" text-anchor="middle">AI-generated PDF per asset</text>
+  </g>
+
+  <g class="eq-box" data-tag="D-404" data-name="Data API / Export" data-platform="REST API or CSV" data-input="Full enriched dataset" data-output="API endpoints or CSV export for external consumers" data-capacity="Full dataset" data-cost="Free (self-hosted)">
+    <rect class="eq-rect" x="860" y="530" width="200" height="65"/>
+    <text class="eq-tag" x="872" y="550">D-404</text>
+    <text class="eq-name" x="960" y="568" text-anchor="middle">Data API / Export</text>
+    <text class="eq-platform" x="960" y="583" text-anchor="middle">Sell the data layer</text>
+  </g>
+
+  <!-- STREAMS -->
+  <line x1="230" y1="100" x2="280" y2="110" class="stream stream-raw" marker-end="url(#arrow-blue)"/>
+  <text x="248" y="96" class="stream-label">S1</text>
+
+  <line x1="230" y1="240" x2="280" y2="120" class="stream stream-raw" marker-end="url(#arrow-blue)"/>
+  <text x="248" y="188" class="stream-label">S2</text>
+
+  <line x1="230" y1="380" x2="280" y2="135" class="stream stream-raw" marker-end="url(#arrow-blue)"/>
+  <text x="248" y="280" class="stream-label">S3</text>
+
+  <line x1="400" y1="150" x2="400" y2="200" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="408" y="178" class="stream-label">S4</text>
+
+  <line x1="390" y1="150" x2="390" y2="320" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="377" y="238" class="stream-label">S5</text>
+
+  <line x1="380" y1="150" x2="380" y2="440" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="366" y="300" class="stream-label">S6</text>
+
+  <line x1="520" y1="230" x2="570" y2="110" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="540" y="165" class="stream-label">S7</text>
+
+  <line x1="520" y1="355" x2="570" y2="280" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="540" y="315" class="stream-label">S7b</text>
+
+  <line x1="520" y1="475" x2="570" y2="440" class="stream stream-enriched" marker-end="url(#arrow-orange)"/>
+  <text x="540" y="455" class="stream-label">S7c</text>
+
+  <line x1="690" y1="160" x2="690" y2="240" class="stream stream-ai" marker-end="url(#arrow-purple)"/>
+  <text x="698" y="200" class="stream-label">S8</text>
+
+  <line x1="690" y1="320" x2="690" y2="400" class="stream stream-ai" marker-end="url(#arrow-purple)"/>
+  <text x="698" y="362" class="stream-label">S9</text>
+
+  <line x1="810" y1="120" x2="860" y2="120" class="stream stream-output" marker-end="url(#arrow-green)"/>
+  <text x="830" y="112" class="stream-label">S10</text>
+
+  <line x1="810" y1="280" x2="860" y2="280" class="stream stream-output" marker-end="url(#arrow-green)"/>
+  <text x="830" y="272" class="stream-label">S11</text>
+
+  <line x1="810" y1="440" x2="860" y2="440" class="stream stream-output" marker-end="url(#arrow-green)"/>
+  <text x="830" y="432" class="stream-label">S12</text>
+
+  <line x1="810" y1="460" x2="840" y2="560" class="stream stream-output" marker-end="url(#arrow-green)"/>
+  <text x="815" y="520" class="stream-label">S13</text>
+
+  <!-- FB-1: Feedback loop -->
+  <path d="M 960 160 Q 960 570 690 570 Q 620 570 620 490" class="stream stream-feedback" fill="none" marker-end="url(#arrow-red)"/>
+  <text x="820" y="565" class="stream-label" fill="#DC2626">FB-1</text>
+
+  <!-- INSTRUMENTS -->
+  <circle cx="400" cy="65" r="12" class="inst-circle"/>
+  <text x="400" y="69" class="inst-label">QI</text>
+
+  <circle cx="255" cy="100" r="10" class="inst-circle"/>
+  <text x="255" y="103" class="inst-label">FI</text>
+
+  <circle cx="815" cy="260" r="12" class="inst-circle"/>
+  <text x="815" y="264" class="inst-label">TI</text>
+
+  <circle cx="815" cy="100" r="12" class="inst-circle" stroke="#DC2626"/>
+  <text x="815" y="104" class="inst-label" fill="#DC2626">QC</text>
+
+  <circle cx="815" cy="420" r="12" class="inst-circle"/>
+  <text x="815" y="424" class="inst-label">TI</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#2563EB"/></marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#F97316"/></marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#8B5CF6"/></marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#059669"/></marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#DC2626"/></marker>
+  </defs>
+
+</svg>
+</div>
+
+<!-- Tooltip element -->
+<div class="tooltip-box" id="tooltipBox">
+  <div class="tt-tag" id="ttTag"></div>
+  <div class="tt-name" id="ttName"></div>
+  <div class="tt-row"><strong>Platform:</strong> <span id="ttPlatform"></span></div>
+  <div class="tt-row"><strong>Input:</strong> <span id="ttInput"></span></div>
+  <div class="tt-row"><strong>Output:</strong> <span id="ttOutput"></span></div>
+  <div class="tt-row"><strong>Capacity:</strong> <span id="ttCapacity"></span></div>
+  <div class="tt-row"><strong>Cost:</strong> <span id="ttCost"></span></div>
+</div>
+
+<!-- Tables -->
+<div class="tables-section">
+
+  <h2>Stream Table</h2>
+  <table>
+    <tr><th>Stream</th><th>From</th><th>To</th><th>Content</th><th>Type</th></tr>
+    <tr><td>S1</td><td>F-101 Auction Houses</td><td>E-201 Normalizer</td><td>Raw auction listings (price, location, praca, photos)</td><td><span class="color-dot" style="background:#2563EB"></span>Raw</td></tr>
+    <tr><td>S2</td><td>F-102 Bank Sales</td><td>E-201 Normalizer</td><td>Bank-owned property listings</td><td><span class="color-dot" style="background:#2563EB"></span>Raw</td></tr>
+    <tr><td>S3</td><td>F-103 Bankruptcy</td><td>E-201 Normalizer</td><td>Court-mandated property listings from Diario Oficial</td><td><span class="color-dot" style="background:#2563EB"></span>Raw</td></tr>
+    <tr><td>S4</td><td>E-201 Normalizer</td><td>E-202 Comps</td><td>Normalized records for comparable lookup</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S5</td><td>E-201 Normalizer</td><td>E-203 Cartorio</td><td>Normalized records for transaction history lookup</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S6</td><td>E-201 Normalizer</td><td>E-204 City Dev</td><td>Normalized records for infrastructure proximity check</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S7</td><td>E-202 Comps</td><td>I-301 Qualifier</td><td>Market price comps per property</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S7b</td><td>E-203 Cartorio</td><td>I-302 Spread</td><td>Transaction history, ownership chain</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S7c</td><td>E-204 City Dev</td><td>I-303 Value</td><td>Infrastructure plans, zoning changes</td><td><span class="color-dot" style="background:#F97316"></span>Enriched</td></tr>
+    <tr><td>S8</td><td>I-301 Qualifier</td><td>I-302 Spread</td><td>Qualified assets (passed price/type/strategy filters)</td><td><span class="color-dot" style="background:#8B5CF6"></span>AI</td></tr>
+    <tr><td>S9</td><td>I-302 Spread</td><td>I-303 Value</td><td>Assets with spread scores for hold-value analysis</td><td><span class="color-dot" style="background:#8B5CF6"></span>AI</td></tr>
+    <tr><td>S10</td><td>I-301 Qualifier</td><td>D-401 Dashboard</td><td>All qualified assets for browsing</td><td><span class="color-dot" style="background:#059669"></span>Output</td></tr>
+    <tr><td>S11</td><td>I-302 Spread</td><td>D-402 Alerts</td><td>High-spread deals triggering notifications</td><td><span class="color-dot" style="background:#059669"></span>Output</td></tr>
+    <tr><td>S12</td><td>I-303 Value</td><td>D-403 Reports</td><td>Full-scored assets for PDF generation</td><td><span class="color-dot" style="background:#059669"></span>Output</td></tr>
+    <tr><td>S13</td><td>All Intelligence</td><td>D-404 API</td><td>Complete enriched dataset for external access</td><td><span class="color-dot" style="background:#059669"></span>Output</td></tr>
+    <tr><td>FB-1</td><td>D-401 Dashboard</td><td>I-303 Value</td><td>User feedback on deal quality, false positives</td><td><span class="color-dot" style="background:#DC2626"></span>Feedback</td></tr>
+  </table>
+
+  <h2>Instrument Table</h2>
+  <table>
+    <tr><th>Tag</th><th>Type</th><th>Location</th><th>What It Measures</th></tr>
+    <tr><td>QI</td><td>Quality Indicator</td><td>E-201 output</td><td>Data completeness: % of fields populated after normalization</td></tr>
+    <tr><td>FI</td><td>Flow Indicator</td><td>S1 (feed intake)</td><td>Listings/day scraped from auction houses</td></tr>
+    <tr><td>QC</td><td>Quality Controller</td><td>I-301 output</td><td>Pass/fail gate: price 100K-1M, valid type, valid location</td></tr>
+    <tr><td>TI</td><td>Temperature Indicator</td><td>I-302 output</td><td>Spread score (0-100): higher = larger price gap vs market</td></tr>
+    <tr><td>TI</td><td>Temperature Indicator</td><td>I-303 output</td><td>Hold value score (0-100): development plan proximity + trend</td></tr>
+  </table>
+
+  <h2>Chemical Analogy Table</h2>
+  <table>
+    <tr><th>P&ID Element</th><th>Chemical Plant Analogy</th><th>Digital Reality</th></tr>
+    <tr><td>F-101, F-102, F-103</td><td>Raw material storage tanks</td><td>Web scrapers pulling property listings from 3 source types</td></tr>
+    <tr><td>E-201</td><td>Mixing vessel / blender</td><td>Python script normalizing data from different formats into one schema</td></tr>
+    <tr><td>E-202, E-203, E-204</td><td>Distillation columns</td><td>Enrichment APIs adding market comps, tx history, dev plans</td></tr>
+    <tr><td>I-301</td><td>Filter / separator</td><td>Rules engine filtering assets by price, type, strategy</td></tr>
+    <tr><td>I-302</td><td>Reactor (exothermic)</td><td>AI scoring the spread between auction price and market value</td></tr>
+    <tr><td>I-303</td><td>Reactor (catalytic)</td><td>AI scoring long-term appreciation potential from dev plans</td></tr>
+    <tr><td>QC gate</td><td>Safety interlock valve</td><td>Hard filter: rejects assets outside 100K-1M range</td></tr>
+    <tr><td>TI scores</td><td>Thermocouple readings</td><td>Numerical scores (0-100) measuring deal attractiveness</td></tr>
+    <tr><td>FB-1</td><td>Recirculation loop</td><td>User marks false positives, improving scoring over time</td></tr>
+    <tr><td>D-401</td><td>Product storage tank</td><td>Dashboard displaying all qualified, scored deals</td></tr>
+    <tr><td>D-402</td><td>Alarm system</td><td>Email/WhatsApp alerts for exceptional deals</td></tr>
+    <tr><td>D-404</td><td>Loading dock / tanker truck</td><td>API/CSV export — selling the refined data to external buyers</td></tr>
+  </table>
+
+</div>
+
+<div class="footer">
+  <p>DATA PLANT P&ID Rev. 01 — BR Auction Intel — Generated April 2026</p>
+</div>
+
+<script>
+(function() {
+  var tooltipBox = document.getElementById('tooltipBox');
+  var ttTag = document.getElementById('ttTag');
+  var ttName = document.getElementById('ttName');
+  var ttPlatform = document.getElementById('ttPlatform');
+  var ttInput = document.getElementById('ttInput');
+  var ttOutput = document.getElementById('ttOutput');
+  var ttCapacity = document.getElementById('ttCapacity');
+  var ttCost = document.getElementById('ttCost');
+
+  var eqBoxes = document.querySelectorAll('.eq-box');
+  for (var i = 0; i < eqBoxes.length; i++) {
+    (function(eq) {
+      eq.addEventListener('mouseenter', function() {
+        ttTag.textContent = eq.getAttribute('data-tag');
+        ttName.textContent = eq.getAttribute('data-name');
+        ttPlatform.textContent = eq.getAttribute('data-platform');
+        ttInput.textContent = eq.getAttribute('data-input');
+        ttOutput.textContent = eq.getAttribute('data-output');
+        ttCapacity.textContent = eq.getAttribute('data-capacity');
+        ttCost.textContent = eq.getAttribute('data-cost');
+        tooltipBox.style.opacity = '1';
+      });
+      eq.addEventListener('mousemove', function(e) {
+        tooltipBox.style.left = (e.clientX + 16) + 'px';
+        tooltipBox.style.top = (e.clientY + 16) + 'px';
+      });
+      eq.addEventListener('mouseleave', function() {
+        tooltipBox.style.opacity = '0';
+      });
+    })(eqBoxes[i]);
+  }
+})();
+</script>
+
+</body>
+</html>

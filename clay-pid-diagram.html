@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&ID — Sales Prospecting Data Flow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #FAFAF8; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; color: #1a1a1a; }
+
+  .header {
+    background: #0D0D0D;
+    padding: 24px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header h1 span { color: #F97316; }
+  .header .meta {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .legend {
+    background: #fff;
+    border-bottom: 1px solid #E8E8E2;
+    padding: 16px 40px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 0.5px;
+  }
+  .legend-sym {
+    width: 32px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .diagram-container {
+    padding: 32px 20px;
+    overflow-x: auto;
+  }
+
+  svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  .equipment {
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  .equipment:hover {
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.4));
+  }
+
+  .eq-body { fill: #fff; stroke: #333; stroke-width: 1.5; }
+  .eq-header { fill: #111; }
+  .eq-label { font-family: 'SF Mono', monospace; font-size: 10px; fill: #fff; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .eq-tag { font-family: 'SF Mono', monospace; font-size: 9px; fill: #F97316; font-weight: 700; letter-spacing: 1px; }
+  .eq-desc { font-family: 'SF Mono', monospace; font-size: 9px; fill: #666; }
+  .eq-detail { font-family: 'SF Mono', monospace; font-size: 8px; fill: #999; }
+
+  .stream-data { stroke: #2563EB; stroke-width: 2; fill: none; }
+  .stream-enriched { stroke: #F97316; stroke-width: 2.5; fill: none; }
+  .stream-ai { stroke: #8B5CF6; stroke-width: 2; fill: none; stroke-dasharray: 6 3; }
+  .stream-output { stroke: #059669; stroke-width: 2; fill: none; }
+  .stream-feedback { stroke: #DC2626; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+
+  .stream-label {
+    font-family: 'SF Mono', monospace;
+    font-size: 8px;
+    fill: #888;
+    letter-spacing: 0.5px;
+  }
+  .stream-num {
+    font-family: 'SF Mono', monospace;
+    font-size: 9px;
+    fill: #fff;
+    font-weight: 700;
+  }
+
+  .instrument circle { fill: #fff; stroke: #333; stroke-width: 1.2; }
+  .instrument text {
+    font-family: 'SF Mono', monospace;
+    font-size: 8px;
+    fill: #333;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .section-bar {
+    fill: #F5F5F0;
+    stroke: none;
+  }
+  .section-label {
+    font-family: 'SF Mono', monospace;
+    font-size: 9px;
+    fill: #999;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .tooltip {
+    position: fixed;
+    background: #111;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 280px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 100;
+    border-left: 3px solid #F97316;
+  }
+  .tooltip.visible { opacity: 1; }
+  .tooltip .tt-title {
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #F97316;
+    margin-bottom: 4px;
+  }
+  .tooltip .tt-line {
+    color: #ccc;
+    font-size: 11px;
+  }
+
+  .notes {
+    background: #fff;
+    border-top: 1px solid #E8E8E2;
+    padding: 20px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .note-block h3 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F97316;
+    margin-bottom: 8px;
+  }
+  .note-block p {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  marker { overflow: visible; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>P&ID <span>—</span> Sales Prospecting <span>Data Flow</span></h1>
+  <div class="meta">REV 01 &nbsp;|&nbsp; 2026-04-04 &nbsp;|&nbsp; MOAT LABS</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="32" height="4"><line x1="0" y1="2" x2="32" y2="2" stroke="#2563EB" stroke-width="2"/></svg></div>
+    Raw Data Stream
+  </div>
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="32" height="4"><line x1="0" y1="2" x2="32" y2="2" stroke="#F97316" stroke-width="2.5"/></svg></div>
+    Enriched Data
+  </div>
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="32" height="4"><line x1="0" y1="2" x2="32" y2="2" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="6 3"/></svg></div>
+    AI Processing
+  </div>
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="32" height="4"><line x1="0" y1="2" x2="32" y2="2" stroke="#059669" stroke-width="2"/></svg></div>
+    Output / Delivery
+  </div>
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="32" height="4"><line x1="0" y1="2" x2="32" y2="2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 4"/></svg></div>
+    Feedback / Control
+  </div>
+  <div class="legend-item">
+    <div class="legend-sym"><svg width="24" height="20"><circle cx="12" cy="10" r="8" fill="#fff" stroke="#333" stroke-width="1.2"/><text x="12" y="10" text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="600" fill="#333">QI</text></svg></div>
+    Instrument (Quality / Flow / Temp)
+  </div>
+</div>
+
+<div class="diagram-container">
+<svg width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#F97316"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#059669"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- ========== SECTION A: FEED / DATA SOURCES ========== -->
+  <rect class="section-bar" x="0" y="0" width="200" height="820" rx="0"/>
+  <text class="section-label" x="16" y="24">A — Feed Sources</text>
+
+  <!-- F-101: LinkedIn / Apollo -->
+  <g class="equipment" data-title="F-101: LinkedIn / Apollo" data-lines="275M+ contacts database|Manual search or API import|Output: Name, Title, Company, Email (raw)">
+    <rect class="eq-body" x="20" y="60" width="160" height="80" rx="4"/>
+    <rect class="eq-header" x="20" y="60" width="160" height="22" rx="4"/>
+    <rect x="20" y="74" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="100" y="75" text-anchor="middle">F-101</text>
+    <text class="eq-tag" x="30" y="98">LINKEDIN / APOLLO</text>
+    <text class="eq-desc" x="30" y="112">275M contacts DB</text>
+    <text class="eq-detail" x="30" y="126">Manual + API import</text>
+  </g>
+
+  <!-- F-102: CRM Import -->
+  <g class="equipment" data-title="F-102: CRM / Existing Lists" data-lines="HubSpot, Salesforce, CSV uploads|Existing leads that need enrichment|Output: Partial contact records">
+    <rect class="eq-body" x="20" y="170" width="160" height="80" rx="4"/>
+    <rect class="eq-header" x="20" y="170" width="160" height="22" rx="4"/>
+    <rect x="20" y="184" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="100" y="185" text-anchor="middle">F-102</text>
+    <text class="eq-tag" x="30" y="208">CRM / CSV IMPORT</text>
+    <text class="eq-desc" x="30" y="222">HubSpot, Salesforce</text>
+    <text class="eq-detail" x="30" y="236">Existing lead lists</text>
+  </g>
+
+  <!-- F-103: Web Scraping / News -->
+  <g class="equipment" data-title="F-103: Web Signals" data-lines="Job changes, funding rounds, news|Intent signals = buying triggers|Output: Event data + company context">
+    <rect class="eq-body" x="20" y="280" width="160" height="80" rx="4"/>
+    <rect class="eq-header" x="20" y="280" width="160" height="22" rx="4"/>
+    <rect x="20" y="294" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="100" y="295" text-anchor="middle">F-103</text>
+    <text class="eq-tag" x="30" y="318">WEB / INTENT SIGNALS</text>
+    <text class="eq-desc" x="30" y="332">Job changes, funding</text>
+    <text class="eq-detail" x="30" y="346">Buying triggers</text>
+  </g>
+
+  <!-- F-104: Manual / Referrals -->
+  <g class="equipment" data-title="F-104: Manual / Referrals" data-lines="Personal network, events, warm intros|Highest conversion rate source|Output: Contact + relationship context">
+    <rect class="eq-body" x="20" y="390" width="160" height="80" rx="4"/>
+    <rect class="eq-header" x="20" y="390" width="160" height="22" rx="4"/>
+    <rect x="20" y="404" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="100" y="405" text-anchor="middle">F-104</text>
+    <text class="eq-tag" x="30" y="428">MANUAL / REFERIDOS</text>
+    <text class="eq-desc" x="30" y="442">Network, events</text>
+    <text class="eq-detail" x="30" y="456">Highest conversion</text>
+  </g>
+
+  <!-- ========== SECTION B: ENRICHMENT (CLAY ZONE) ========== -->
+  <rect x="210" y="40" width="340" height="470" rx="6" fill="none" stroke="#F97316" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.4"/>
+  <text class="section-label" x="220" y="24" fill="#F97316">B — Enrichment Reactor (Clay)</text>
+
+  <!-- E-201: Waterfall Enrichment -->
+  <g class="equipment" data-title="E-201: Waterfall Enrichment" data-lines="150+ data providers in cascade|If Provider A fails -> try B -> try C...|Like a series of extraction columns|Only charges when data is FOUND">
+    <rect class="eq-body" x="240" y="60" width="160" height="120" rx="4"/>
+    <rect class="eq-header" x="240" y="60" width="160" height="22" rx="4"/>
+    <rect x="240" y="74" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="320" y="75" text-anchor="middle">E-201</text>
+    <text class="eq-tag" x="250" y="100">WATERFALL ENRICH</text>
+    <text class="eq-desc" x="250" y="116">Clearbit -> Hunter -></text>
+    <text class="eq-desc" x="250" y="130">ZoomInfo -> Lusha -></text>
+    <text class="eq-desc" x="250" y="144">... 150+ providers</text>
+    <text class="eq-detail" x="250" y="162">Cascade until data found</text>
+  </g>
+
+  <!-- Instrument: QI on enrichment quality -->
+  <g class="instrument" transform="translate(420, 110)">
+    <circle cx="0" cy="0" r="12"/>
+    <text x="0" y="0">QI</text>
+  </g>
+  <line x1="400" y1="110" x2="408" y2="110" stroke="#333" stroke-width="1"/>
+  <text class="stream-label" x="440" y="106">Data Coverage</text>
+  <text class="stream-label" x="440" y="118">Rate Monitor</text>
+
+  <!-- E-202: Claygent AI Research -->
+  <g class="equipment" data-title="E-202: Claygent (AI Agent)" data-lines="AI-powered research per prospect|Prompt-driven: find last fundraise|Replaces 5-10 min manual research|Like an AI-powered analytical instrument">
+    <rect class="eq-body" x="240" y="210" width="160" height="100" rx="4"/>
+    <rect class="eq-header" x="240" y="210" width="160" height="22" rx="4"/>
+    <rect x="240" y="224" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="320" y="225" text-anchor="middle">E-202</text>
+    <text class="eq-tag" x="250" y="250">CLAYGENT (AI)</text>
+    <text class="eq-desc" x="250" y="266">Research agent</text>
+    <text class="eq-desc" x="250" y="280">Prompt-driven analysis</text>
+    <text class="eq-detail" x="250" y="296">5-10 min -> 10 sec</text>
+  </g>
+
+  <!-- E-203: Lead Scoring -->
+  <g class="equipment" data-title="E-203: AI Lead Scoring" data-lines="Custom ICP criteria evaluation|Score 0-100 per lead|Like a quality analyzer inline|Updates in real-time as data changes">
+    <rect class="eq-body" x="240" y="340" width="160" height="100" rx="4"/>
+    <rect class="eq-header" x="240" y="340" width="160" height="22" rx="4"/>
+    <rect x="240" y="354" width="160" height="8" fill="#111"/>
+    <text class="eq-label" x="320" y="355" text-anchor="middle">E-203</text>
+    <text class="eq-tag" x="250" y="380">LEAD SCORING</text>
+    <text class="eq-desc" x="250" y="396">ICP criteria match</text>
+    <text class="eq-desc" x="250" y="410">Score 0-100</text>
+    <text class="eq-detail" x="250" y="426">Real-time update</text>
+  </g>
+
+  <!-- Instrument: Temperature (lead score) -->
+  <g class="instrument" transform="translate(420, 390)">
+    <circle cx="0" cy="0" r="12"/>
+    <text x="0" y="0">TI</text>
+  </g>
+  <line x1="400" y1="390" x2="408" y2="390" stroke="#333" stroke-width="1"/>
+  <text class="stream-label" x="440" y="386">Lead Temp</text>
+  <text class="stream-label" x="440" y="398">Hot/Warm/Cold</text>
+
+  <!-- ========== SECTION C: INTELLIGENCE LAYER ========== -->
+  <rect x="570" y="40" width="280" height="470" rx="6" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.4"/>
+  <text class="section-label" x="580" y="24" fill="#8B5CF6">C — Intelligence Layer (Tu capa / Make+AI)</text>
+
+  <!-- I-301: Segment Detection -->
+  <g class="equipment" data-title="I-301: Segment Classifier" data-lines="Classifies leads into playbooks|vcs_latam, founders_latam, warm_latam...|Rules: Source + Country + Industry + Title|Like a classification column">
+    <rect class="eq-body" x="600" y="60" width="220" height="90" rx="4"/>
+    <rect class="eq-header" x="600" y="60" width="220" height="22" rx="4"/>
+    <rect x="600" y="74" width="220" height="8" fill="#111"/>
+    <text class="eq-label" x="710" y="75" text-anchor="middle">I-301</text>
+    <text class="eq-tag" x="610" y="100">SEGMENT CLASSIFIER</text>
+    <text class="eq-desc" x="610" y="116">VCs LATAM | Founders | Warm</text>
+    <text class="eq-desc" x="610" y="130">Auto-detect from data fields</text>
+  </g>
+
+  <!-- I-302: AI Copywriting -->
+  <g class="equipment" data-title="I-302: AI Copywriting Engine" data-lines="OpenAI generates personalized emails|Uses: segment playbook + lead context + content|Quality gate: score 0-100, reject below 70|Like a reactor with specific conditions per segment">
+    <rect class="eq-body" x="600" y="180" width="220" height="100" rx="4"/>
+    <rect class="eq-header" x="600" y="180" width="220" height="22" rx="4"/>
+    <rect x="600" y="194" width="220" height="8" fill="#111"/>
+    <text class="eq-label" x="710" y="195" text-anchor="middle">I-302</text>
+    <text class="eq-tag" x="610" y="220">AI COPYWRITING</text>
+    <text class="eq-desc" x="610" y="236">OpenAI + Playbook rules</text>
+    <text class="eq-desc" x="610" y="250">Personalized per segment</text>
+    <text class="eq-detail" x="610" y="268">GPT-4o-mini | 2000 tokens</text>
+  </g>
+
+  <!-- Instrument: Quality Gate -->
+  <g class="instrument" transform="translate(840, 230)">
+    <circle cx="0" cy="0" r="14" fill="#fff" stroke="#DC2626" stroke-width="1.5"/>
+    <text x="0" y="0" fill="#DC2626" font-size="7">QC</text>
+  </g>
+  <line x1="820" y1="230" x2="826" y2="230" stroke="#DC2626" stroke-width="1.2"/>
+  <text class="stream-label" x="860" y="224" fill="#DC2626">Quality Gate</text>
+  <text class="stream-label" x="860" y="236" fill="#DC2626">Score >= 70 PASS</text>
+  <text class="stream-label" x="860" y="248" fill="#DC2626">below 70 REJECT</text>
+
+  <!-- I-303: Sequence Controller -->
+  <g class="equipment" data-title="I-303: 3-Touch Sequence Controller" data-lines="Touch 1 (Day 0): Initial outreach|Touch 2 (Day 3+): Follow-up, different angle|Touch 3 (Day 8+): Break-up email|Like a batch reactor with timed stages">
+    <rect class="eq-body" x="600" y="310" width="220" height="100" rx="4"/>
+    <rect class="eq-header" x="600" y="310" width="220" height="22" rx="4"/>
+    <rect x="600" y="324" width="220" height="8" fill="#111"/>
+    <text class="eq-label" x="710" y="325" text-anchor="middle">I-303</text>
+    <text class="eq-tag" x="610" y="350">SEQUENCE CONTROLLER</text>
+    <text class="eq-desc" x="610" y="366">Touch 1 (D0) -> Touch 2 (D3)</text>
+    <text class="eq-desc" x="610" y="380">-> Touch 3 (D8) -> Done</text>
+    <text class="eq-detail" x="610" y="398">Batch reactor, timed stages</text>
+  </g>
+
+  <!-- Instrument: Flow indicator (timing) -->
+  <g class="instrument" transform="translate(840, 360)">
+    <circle cx="0" cy="0" r="12"/>
+    <text x="0" y="0">FI</text>
+  </g>
+  <line x1="820" y1="360" x2="828" y2="360" stroke="#333" stroke-width="1"/>
+  <text class="stream-label" x="858" y="356">Timing Control</text>
+  <text class="stream-label" x="858" y="368">SeqStep + LastSent</text>
+
+  <!-- I-304: Human Review -->
+  <g class="equipment" data-title="I-304: Human Review Station" data-lines="Dashboard where you review AI output|Approve, edit, or reject before send|The operators control room|15 emails/day safety limit">
+    <rect class="eq-body" x="600" y="440" width="220" height="60" rx="4"/>
+    <rect class="eq-header" x="600" y="440" width="220" height="22" rx="4"/>
+    <rect x="600" y="454" width="220" height="8" fill="#111"/>
+    <text class="eq-label" x="710" y="455" text-anchor="middle">I-304</text>
+    <text class="eq-tag" x="610" y="478">HUMAN REVIEW (DASHBOARD)</text>
+    <text class="eq-desc" x="610" y="492">Approve / Edit / Reject</text>
+  </g>
+
+  <!-- ========== SECTION D: OUTPUT / DELIVERY ========== -->
+  <text class="section-label" x="600" y="545">D — Delivery and Storage</text>
+
+  <!-- D-401: Gmail Send -->
+  <g class="equipment" data-title="D-401: Email Delivery" data-lines="Gmail via Make.com webhook|15/day limit from dashboard|Warm outreach only|Cold volume via Instantly (separate)">
+    <rect class="eq-body" x="600" y="560" width="140" height="70" rx="4"/>
+    <rect class="eq-header" x="600" y="560" width="140" height="22" rx="4"/>
+    <rect x="600" y="574" width="140" height="8" fill="#111"/>
+    <text class="eq-label" x="670" y="575" text-anchor="middle">D-401</text>
+    <text class="eq-tag" x="610" y="598">GMAIL SEND</text>
+    <text class="eq-desc" x="610" y="612">15/day warm limit</text>
+  </g>
+
+  <!-- D-402: CRM / Pipeline -->
+  <g class="equipment" data-title="D-402: Pipeline / CRM" data-lines="Google Sheets as backend|Stages: nuevo, contactado, respondio, reunion, convertido|Auto-creates deal on reunion advance">
+    <rect class="eq-body" x="770" y="560" width="140" height="70" rx="4"/>
+    <rect class="eq-header" x="770" y="560" width="140" height="22" rx="4"/>
+    <rect x="770" y="574" width="140" height="8" fill="#111"/>
+    <text class="eq-label" x="840" y="575" text-anchor="middle">D-402</text>
+    <text class="eq-tag" x="780" y="598">PIPELINE / CRM</text>
+    <text class="eq-desc" x="780" y="612">5-stage funnel</text>
+  </g>
+
+  <!-- D-403: Analytics / Reports -->
+  <g class="equipment" data-title="D-403: Analytics and Reporting" data-lines="CEO Morning Brief (daily 7AM)|Weekly Performance Report (Mon)|Weekly Intel Report (Sun)|GA4 website analytics">
+    <rect class="eq-body" x="940" y="560" width="140" height="70" rx="4"/>
+    <rect class="eq-header" x="940" y="560" width="140" height="22" rx="4"/>
+    <rect x="940" y="574" width="140" height="8" fill="#111"/>
+    <text class="eq-label" x="1010" y="575" text-anchor="middle">D-403</text>
+    <text class="eq-tag" x="950" y="598">ANALYTICS</text>
+    <text class="eq-desc" x="950" y="612">Briefs + Reports</text>
+  </g>
+
+  <!-- ========== STREAMS (PIPES) ========== -->
+
+  <!-- S1: F-101 -> E-201 -->
+  <path class="stream-data" d="M180,100 L240,100" marker-end="url(#arrow-blue)"/>
+  <circle cx="210" cy="100" r="8" fill="#2563EB"/>
+  <text class="stream-num" x="210" y="103" text-anchor="middle">1</text>
+
+  <!-- S2: F-102 -> E-201 -->
+  <path class="stream-data" d="M180,210 L220,210 L220,130 L240,130" marker-end="url(#arrow-blue)"/>
+  <circle cx="200" cy="210" r="8" fill="#2563EB"/>
+  <text class="stream-num" x="200" y="213" text-anchor="middle">2</text>
+
+  <!-- S3: F-103 -> E-202 -->
+  <path class="stream-data" d="M180,320 L220,320 L220,260 L240,260" marker-end="url(#arrow-blue)"/>
+  <circle cx="200" cy="320" r="8" fill="#2563EB"/>
+  <text class="stream-num" x="200" y="323" text-anchor="middle">3</text>
+
+  <!-- S4: F-104 -> I-304 (manual leads bypass enrichment) -->
+  <path class="stream-data" d="M180,430 L190,430 L190,520 L580,520 L580,470 L600,470" marker-end="url(#arrow-blue)"/>
+  <circle cx="190" cy="475" r="8" fill="#2563EB"/>
+  <text class="stream-num" x="190" y="478" text-anchor="middle">4</text>
+  <text class="stream-label" x="350" y="515">BYPASS (manual leads skip enrichment)</text>
+
+  <!-- S5: E-201 -> E-202 (enriched data to AI research) -->
+  <path class="stream-enriched" d="M320,180 L320,210" marker-end="url(#arrow-orange)"/>
+  <circle cx="320" cy="195" r="8" fill="#F97316"/>
+  <text class="stream-num" x="320" y="198" text-anchor="middle">5</text>
+
+  <!-- S6: E-202 -> E-203 (researched -> scoring) -->
+  <path class="stream-enriched" d="M320,310 L320,340" marker-end="url(#arrow-orange)"/>
+  <circle cx="320" cy="325" r="8" fill="#F97316"/>
+  <text class="stream-num" x="320" y="328" text-anchor="middle">6</text>
+
+  <!-- S7: E-203 -> I-301 (scored leads to segment classifier) -->
+  <path class="stream-enriched" d="M400,390 L500,390 L500,105 L600,105" marker-end="url(#arrow-orange)"/>
+  <circle cx="500" cy="250" r="8" fill="#F97316"/>
+  <text class="stream-num" x="500" y="253" text-anchor="middle">7</text>
+  <text class="stream-label" x="510" y="250">Enriched + Scored</text>
+
+  <!-- S8: I-301 -> I-302 (segmented -> copywriting) -->
+  <path class="stream-ai" d="M710,150 L710,180" marker-end="url(#arrow-purple)"/>
+  <circle cx="710" cy="165" r="8" fill="#8B5CF6"/>
+  <text class="stream-num" x="710" y="168" text-anchor="middle">8</text>
+
+  <!-- S9: I-302 -> I-303 (copy -> sequence) -->
+  <path class="stream-ai" d="M710,280 L710,310" marker-end="url(#arrow-purple)"/>
+  <circle cx="710" cy="295" r="8" fill="#8B5CF6"/>
+  <text class="stream-num" x="710" y="298" text-anchor="middle">9</text>
+
+  <!-- S10: I-303 -> I-304 (sequenced -> human review) -->
+  <path class="stream-ai" d="M710,410 L710,440" marker-end="url(#arrow-purple)"/>
+  <circle cx="710" cy="425" r="8" fill="#8B5CF6"/>
+  <text class="stream-num" x="710" y="428" text-anchor="middle">10</text>
+
+  <!-- S11: I-304 -> D-401 (approved -> send) -->
+  <path class="stream-output" d="M670,500 L670,560" marker-end="url(#arrow-green)"/>
+  <circle cx="670" cy="530" r="8" fill="#059669"/>
+  <text class="stream-num" x="670" y="533" text-anchor="middle">11</text>
+
+  <!-- S12: D-401 -> D-402 (sent -> pipeline tracking) -->
+  <path class="stream-output" d="M740,595 L770,595" marker-end="url(#arrow-green)"/>
+  <circle cx="755" cy="595" r="8" fill="#059669"/>
+  <text class="stream-num" x="755" y="598" text-anchor="middle">12</text>
+
+  <!-- S13: D-402 -> D-403 (pipeline -> analytics) -->
+  <path class="stream-output" d="M910,595 L940,595" marker-end="url(#arrow-green)"/>
+  <circle cx="925" cy="595" r="8" fill="#059669"/>
+  <text class="stream-num" x="925" y="598" text-anchor="middle">13</text>
+
+  <!-- FEEDBACK LOOPS -->
+
+  <!-- FB1: D-401 response scan -> I-303 -->
+  <path class="stream-feedback" d="M670,630 L670,680 L560,680 L560,360 L600,360" marker-end="url(#arrow-red)"/>
+  <text class="stream-label" x="430" y="695" fill="#DC2626">FB-1: Response detected -> update sequence</text>
+
+  <!-- FB2: QC reject -> I-302 -->
+  <path class="stream-feedback" d="M840,244 L870,270 L870,290 L830,290 L830,260 L820,260" marker-end="url(#arrow-red)"/>
+  <text class="stream-label" x="876" y="282" fill="#DC2626">FB-2: Reject -> Revise</text>
+
+  <!-- FB3: D-402 reunion -> Pipeline deal creation -->
+  <path class="stream-feedback" d="M840,630 L840,660 L1010,660 L1010,630" marker-end="url(#arrow-red)"/>
+  <text class="stream-label" x="870" y="676" fill="#DC2626">FB-3: Reunion -> auto pipeline deal</text>
+
+  <!-- ========== STREAM TABLE ========== -->
+  <rect x="20" y="540" width="160" height="260" rx="4" fill="#fff" stroke="#E8E8E2" stroke-width="1"/>
+  <rect x="20" y="540" width="160" height="22" rx="4" fill="#111"/>
+  <text class="eq-label" x="100" y="555" text-anchor="middle">Stream Table</text>
+
+  <text class="eq-detail" x="30" y="578">S1  LinkedIn data</text>
+  <text class="eq-detail" x="30" y="594">S2  CRM records</text>
+  <text class="eq-detail" x="30" y="610">S3  Intent signals</text>
+  <text class="eq-detail" x="30" y="626">S4  Manual (bypass)</text>
+  <text class="eq-detail" x="30" y="646" fill="#F97316">S5  Enriched profiles</text>
+  <text class="eq-detail" x="30" y="662" fill="#F97316">S6  Researched data</text>
+  <text class="eq-detail" x="30" y="678" fill="#F97316">S7  Scored leads</text>
+  <text class="eq-detail" x="30" y="698" fill="#8B5CF6">S8  Segmented</text>
+  <text class="eq-detail" x="30" y="714" fill="#8B5CF6">S9  Email copy</text>
+  <text class="eq-detail" x="30" y="730" fill="#8B5CF6">S10 Sequenced</text>
+  <text class="eq-detail" x="30" y="750" fill="#059669">S11 Approved send</text>
+  <text class="eq-detail" x="30" y="766" fill="#059669">S12 Pipeline update</text>
+  <text class="eq-detail" x="30" y="782" fill="#059669">S13 Analytics feed</text>
+
+  <!-- ========== INSTRUMENT TABLE ========== -->
+  <rect x="210" y="540" width="160" height="170" rx="4" fill="#fff" stroke="#E8E8E2" stroke-width="1"/>
+  <rect x="210" y="540" width="160" height="22" rx="4" fill="#111"/>
+  <text class="eq-label" x="290" y="555" text-anchor="middle">Instruments</text>
+
+  <text class="eq-detail" x="220" y="578">QI  Data coverage rate</text>
+  <text class="eq-detail" x="220" y="598">TI  Lead temperature</text>
+  <text class="eq-detail" x="220" y="618" fill="#DC2626">QC  Quality gate (70+)</text>
+  <text class="eq-detail" x="220" y="638">FI  Timing control</text>
+  <text class="eq-detail" x="220" y="662">FB-1 Response loop</text>
+  <text class="eq-detail" x="220" y="678">FB-2 Reject/revise</text>
+  <text class="eq-detail" x="220" y="694">FB-3 Pipeline create</text>
+
+  <!-- ========== ANALOGY TABLE ========== -->
+  <rect x="400" y="540" width="180" height="170" rx="4" fill="#fff" stroke="#E8E8E2" stroke-width="1"/>
+  <rect x="400" y="540" width="180" height="22" rx="4" fill="#0D0D0D"/>
+  <text class="eq-label" x="490" y="555" text-anchor="middle">Analogia Quimica</text>
+
+  <text class="eq-detail" x="410" y="578">Feeds = Materia prima</text>
+  <text class="eq-detail" x="410" y="594">Clay = Columna extraccion</text>
+  <text class="eq-detail" x="410" y="610">AI Layer = Reactor</text>
+  <text class="eq-detail" x="410" y="626">QC Gate = Lab QA/QC</text>
+  <text class="eq-detail" x="410" y="642">Dashboard = Sala control</text>
+  <text class="eq-detail" x="410" y="658">Gmail = Producto final</text>
+  <text class="eq-detail" x="410" y="674">Feedback = Recirculacion</text>
+  <text class="eq-detail" x="410" y="694">Score = Temperatura</text>
+
+</svg>
+</div>
+
+<div class="notes">
+  <div class="note-block">
+    <h3>Seccion A — Feeds</h3>
+    <p>Materia prima. Datos crudos de multiples fuentes. La calidad del output depende directamente de la calidad del feed — igual que en una planta quimica. Leads manuales/referidos (F-104) tienen bypass directo al dashboard porque ya vienen "purificados".</p>
+  </div>
+  <div class="note-block">
+    <h3>Seccion B — Clay (Enrichment)</h3>
+    <p>La columna de extraccion. 150+ proveedores en cascada (waterfall) — si uno no tiene el dato, pasa al siguiente. Claygent es el analizador inline que investiga cada muestra. Lead Scoring es el termometro: Hot (85+), Warm (70-84), Cold (menor a 70).</p>
+  </div>
+  <div class="note-block">
+    <h3>Seccion C — Tu Capa (Intelligence)</h3>
+    <p>El reactor. Aqui es donde los datos enriquecidos se convierten en accion personalizada. Cada segmento tiene sus condiciones de operacion (playbook). El Quality Gate (QC mayor o igual a 70) es tu lab de calidad — nada sale sin pasar control. El dashboard es tu sala de control.</p>
+  </div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+  var tooltip = document.getElementById('tooltip');
+
+  document.querySelectorAll('.equipment').forEach(function(eq) {
+    eq.addEventListener('mouseenter', function(e) {
+      var title = eq.getAttribute('data-title');
+      var lines = eq.getAttribute('data-lines');
+      if (!title) return;
+
+      // Clear previous content
+      while (tooltip.firstChild) {
+        tooltip.removeChild(tooltip.firstChild);
+      }
+
+      // Build title
+      var titleDiv = document.createElement('div');
+      titleDiv.className = 'tt-title';
+      titleDiv.textContent = title;
+      tooltip.appendChild(titleDiv);
+
+      // Build lines
+      if (lines) {
+        lines.split('|').forEach(function(line) {
+          var lineDiv = document.createElement('div');
+          lineDiv.className = 'tt-line';
+          lineDiv.textContent = line;
+          tooltip.appendChild(lineDiv);
+        });
+      }
+
+      tooltip.classList.add('visible');
+    });
+
+    eq.addEventListener('mousemove', function(e) {
+      tooltip.style.left = (e.clientX + 16) + 'px';
+      tooltip.style.top = (e.clientY - 10) + 'px';
+    });
+
+    eq.addEventListener('mouseleave', function() {
+      tooltip.classList.remove('visible');
+    });
+  });
+</script>
+
+</body>
+</html>

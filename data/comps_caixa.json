@@ -1,0 +1,1024 @@
+{
+  "MONGAGUA, SP": {
+    "count": 4,
+    "avg_sqm": 4005.91,
+    "median_sqm": 4878.51,
+    "min_sqm": 2644.55,
+    "max_sqm": 4918.44
+  },
+  "ARACATUBA, SP": {
+    "count": 1,
+    "avg_sqm": 1715.62,
+    "median_sqm": 1715.62,
+    "min_sqm": 1715.62,
+    "max_sqm": 1715.62
+  },
+  "SERTAOZINHO, SP": {
+    "count": 1,
+    "avg_sqm": 1547.85,
+    "median_sqm": 1547.85,
+    "min_sqm": 1547.85,
+    "max_sqm": 1547.85
+  },
+  "SERRANA, SP": {
+    "count": 1,
+    "avg_sqm": 2632.06,
+    "median_sqm": 2632.06,
+    "min_sqm": 2632.06,
+    "max_sqm": 2632.06
+  },
+  "PINHALZINHO, SP": {
+    "count": 1,
+    "avg_sqm": 4261.73,
+    "median_sqm": 4261.73,
+    "min_sqm": 4261.73,
+    "max_sqm": 4261.73
+  },
+  "ASSIS, SP": {
+    "count": 1,
+    "avg_sqm": 3152.99,
+    "median_sqm": 3152.99,
+    "min_sqm": 3152.99,
+    "max_sqm": 3152.99
+  },
+  "JACUPIRANGA, SP": {
+    "count": 1,
+    "avg_sqm": 3125.0,
+    "median_sqm": 3125.0,
+    "min_sqm": 3125.0,
+    "max_sqm": 3125.0
+  },
+  "BADY BASSITT, SP": {
+    "count": 4,
+    "avg_sqm": 4474.46,
+    "median_sqm": 4141.32,
+    "min_sqm": 3977.54,
+    "max_sqm": 5801.44
+  },
+  "NOVA ALIANCA, SP": {
+    "count": 1,
+    "avg_sqm": 3035.71,
+    "median_sqm": 3035.71,
+    "min_sqm": 3035.71,
+    "max_sqm": 3035.71
+  },
+  "BIRIGUI, SP": {
+    "count": 5,
+    "avg_sqm": 2225.69,
+    "median_sqm": 1709.59,
+    "min_sqm": 1609.68,
+    "max_sqm": 3121.59
+  },
+  "RIBEIRAO PRETO, SP": {
+    "count": 19,
+    "avg_sqm": 1857.22,
+    "median_sqm": 1732.81,
+    "min_sqm": 1310.08,
+    "max_sqm": 2646.33
+  },
+  "SAO PAULO, SP": {
+    "count": 5,
+    "avg_sqm": 3029.28,
+    "median_sqm": 2997.41,
+    "min_sqm": 2362.2,
+    "max_sqm": 3509.93
+  },
+  "ARARAQUARA, SP": {
+    "count": 1,
+    "avg_sqm": 1674.67,
+    "median_sqm": 1674.67,
+    "min_sqm": 1674.67,
+    "max_sqm": 1674.67
+  },
+  "PIRACICABA, SP": {
+    "count": 9,
+    "avg_sqm": 1848.83,
+    "median_sqm": 1862.61,
+    "min_sqm": 1328.6,
+    "max_sqm": 2191.3
+  },
+  "MARILIA, SP": {
+    "count": 2,
+    "avg_sqm": 6213.39,
+    "median_sqm": 9151.79,
+    "min_sqm": 3274.99,
+    "max_sqm": 9151.79
+  },
+  "SAO JOSE DO RIO PRETO, SP": {
+    "count": 8,
+    "avg_sqm": 1982.19,
+    "median_sqm": 2086.54,
+    "min_sqm": 1682.98,
+    "max_sqm": 2361.34
+  },
+  "BAURU, SP": {
+    "count": 4,
+    "avg_sqm": 3074.85,
+    "median_sqm": 3233.88,
+    "min_sqm": 2164.63,
+    "max_sqm": 4707.38
+  },
+  "VARGEM GRANDE PAULISTA, SP": {
+    "count": 1,
+    "avg_sqm": 4705.03,
+    "median_sqm": 4705.03,
+    "min_sqm": 4705.03,
+    "max_sqm": 4705.03
+  },
+  "ARARAS, SP": {
+    "count": 1,
+    "avg_sqm": 3131.22,
+    "median_sqm": 3131.22,
+    "min_sqm": 3131.22,
+    "max_sqm": 3131.22
+  },
+  "BARUERI, SP": {
+    "count": 1,
+    "avg_sqm": 2952.38,
+    "median_sqm": 2952.38,
+    "min_sqm": 2952.38,
+    "max_sqm": 2952.38
+  },
+  "CAMPINAS, SP": {
+    "count": 1,
+    "avg_sqm": 6394.12,
+    "median_sqm": 6394.12,
+    "min_sqm": 6394.12,
+    "max_sqm": 6394.12
+  },
+  "COTIA, SP": {
+    "count": 1,
+    "avg_sqm": 2712.55,
+    "median_sqm": 2712.55,
+    "min_sqm": 2712.55,
+    "max_sqm": 2712.55
+  },
+  "PRAIA GRANDE, SP": {
+    "count": 1,
+    "avg_sqm": 5432.47,
+    "median_sqm": 5432.47,
+    "min_sqm": 5432.47,
+    "max_sqm": 5432.47
+  },
+  "SANTA BARBARA D'OESTE, SP": {
+    "count": 1,
+    "avg_sqm": 2992.13,
+    "median_sqm": 2992.13,
+    "min_sqm": 2992.13,
+    "max_sqm": 2992.13
+  },
+  "IBITINGA, SP": {
+    "count": 1,
+    "avg_sqm": 3517.22,
+    "median_sqm": 3517.22,
+    "min_sqm": 3517.22,
+    "max_sqm": 3517.22
+  },
+  "SAO JOAQUIM DA BARRA, SP": {
+    "count": 1,
+    "avg_sqm": 3494.32,
+    "median_sqm": 3494.32,
+    "min_sqm": 3494.32,
+    "max_sqm": 3494.32
+  },
+  "MARICA, RJ": {
+    "count": 2,
+    "avg_sqm": 4186.73,
+    "median_sqm": 6561.6,
+    "min_sqm": 1811.86,
+    "max_sqm": 6561.6
+  },
+  "RIO DE JANEIRO, RJ": {
+    "count": 1,
+    "avg_sqm": 5909.09,
+    "median_sqm": 5909.09,
+    "min_sqm": 5909.09,
+    "max_sqm": 5909.09
+  },
+  "ITABORAI, RJ": {
+    "count": 15,
+    "avg_sqm": 2540.04,
+    "median_sqm": 2571.1,
+    "min_sqm": 1008.22,
+    "max_sqm": 3473.73
+  },
+  "RIO BONITO, RJ": {
+    "count": 3,
+    "avg_sqm": 2386.35,
+    "median_sqm": 2886.31,
+    "min_sqm": 1249.47,
+    "max_sqm": 3023.26
+  },
+  "NITEROI, RJ": {
+    "count": 1,
+    "avg_sqm": 3694.36,
+    "median_sqm": 3694.36,
+    "min_sqm": 3694.36,
+    "max_sqm": 3694.36
+  },
+  "CAMPOS DOS GOYTACAZES, RJ": {
+    "count": 5,
+    "avg_sqm": 2610.79,
+    "median_sqm": 2678.42,
+    "min_sqm": 1885.84,
+    "max_sqm": 3318.49
+  },
+  "VASSOURAS, RJ": {
+    "count": 1,
+    "avg_sqm": 1321.73,
+    "median_sqm": 1321.73,
+    "min_sqm": 1321.73,
+    "max_sqm": 1321.73
+  },
+  "IGUABA GRANDE, RJ": {
+    "count": 2,
+    "avg_sqm": 1542.68,
+    "median_sqm": 2840.58,
+    "min_sqm": 244.79,
+    "max_sqm": 2840.58
+  },
+  "TANGUA, RJ": {
+    "count": 1,
+    "avg_sqm": 2116.74,
+    "median_sqm": 2116.74,
+    "min_sqm": 2116.74,
+    "max_sqm": 2116.74
+  },
+  "CABO FRIO, RJ": {
+    "count": 5,
+    "avg_sqm": 3610.7,
+    "median_sqm": 3531.75,
+    "min_sqm": 3352.51,
+    "max_sqm": 4146.83
+  },
+  "SAO JOSE DO VALE DO RIO PRETO, RJ": {
+    "count": 3,
+    "avg_sqm": 2056.87,
+    "median_sqm": 1853.45,
+    "min_sqm": 1237.15,
+    "max_sqm": 3080.02
+  },
+  "NOVA IGUACU, RJ": {
+    "count": 6,
+    "avg_sqm": 2701.43,
+    "median_sqm": 2811.6,
+    "min_sqm": 1803.26,
+    "max_sqm": 3637.64
+  },
+  "CASIMIRO DE ABREU, RJ": {
+    "count": 1,
+    "avg_sqm": 3880.21,
+    "median_sqm": 3880.21,
+    "min_sqm": 3880.21,
+    "max_sqm": 3880.21
+  },
+  "SAO GONCALO, RJ": {
+    "count": 8,
+    "avg_sqm": 3244.03,
+    "median_sqm": 3504.93,
+    "min_sqm": 1105.56,
+    "max_sqm": 4881.45
+  },
+  "DUAS BARRAS, RJ": {
+    "count": 1,
+    "avg_sqm": 3073.82,
+    "median_sqm": 3073.82,
+    "min_sqm": 3073.82,
+    "max_sqm": 3073.82
+  },
+  "SANTO ANTONIO DE PADUA, RJ": {
+    "count": 1,
+    "avg_sqm": 2724.46,
+    "median_sqm": 2724.46,
+    "min_sqm": 2724.46,
+    "max_sqm": 2724.46
+  },
+  "ARARUAMA, RJ": {
+    "count": 1,
+    "avg_sqm": 3459.35,
+    "median_sqm": 3459.35,
+    "min_sqm": 3459.35,
+    "max_sqm": 3459.35
+  },
+  "TERESOPOLIS, RJ": {
+    "count": 1,
+    "avg_sqm": 4191.27,
+    "median_sqm": 4191.27,
+    "min_sqm": 4191.27,
+    "max_sqm": 4191.27
+  },
+  "ITAGUAI, RJ": {
+    "count": 1,
+    "avg_sqm": 2111.49,
+    "median_sqm": 2111.49,
+    "min_sqm": 2111.49,
+    "max_sqm": 2111.49
+  },
+  "MATOZINHOS, MG": {
+    "count": 6,
+    "avg_sqm": 1904.55,
+    "median_sqm": 2071.43,
+    "min_sqm": 841.75,
+    "max_sqm": 3007.52
+  },
+  "UBERABA, MG": {
+    "count": 7,
+    "avg_sqm": 2516.67,
+    "median_sqm": 2628.81,
+    "min_sqm": 1607.88,
+    "max_sqm": 2956.25
+  },
+  "PRUDENTE DE MORAIS, MG": {
+    "count": 1,
+    "avg_sqm": 2438.57,
+    "median_sqm": 2438.57,
+    "min_sqm": 2438.57,
+    "max_sqm": 2438.57
+  },
+  "CONGONHAL, MG": {
+    "count": 6,
+    "avg_sqm": 2484.03,
+    "median_sqm": 1682.31,
+    "min_sqm": 1549.5,
+    "max_sqm": 4458.6
+  },
+  "MATIAS BARBOSA, MG": {
+    "count": 1,
+    "avg_sqm": 3022.73,
+    "median_sqm": 3022.73,
+    "min_sqm": 3022.73,
+    "max_sqm": 3022.73
+  },
+  "AREADO, MG": {
+    "count": 3,
+    "avg_sqm": 1999.84,
+    "median_sqm": 1946.75,
+    "min_sqm": 1400.44,
+    "max_sqm": 2652.33
+  },
+  "CAMBUI, MG": {
+    "count": 1,
+    "avg_sqm": 5353.32,
+    "median_sqm": 5353.32,
+    "min_sqm": 5353.32,
+    "max_sqm": 5353.32
+  },
+  "ITURAMA, MG": {
+    "count": 1,
+    "avg_sqm": 2569.37,
+    "median_sqm": 2569.37,
+    "min_sqm": 2569.37,
+    "max_sqm": 2569.37
+  },
+  "MATEUS LEME, MG": {
+    "count": 2,
+    "avg_sqm": 2074.38,
+    "median_sqm": 2268.22,
+    "min_sqm": 1880.54,
+    "max_sqm": 2268.22
+  },
+  "POMPEU, MG": {
+    "count": 1,
+    "avg_sqm": 2378.69,
+    "median_sqm": 2378.69,
+    "min_sqm": 2378.69,
+    "max_sqm": 2378.69
+  },
+  "NOVA SERRANA, MG": {
+    "count": 1,
+    "avg_sqm": 2377.57,
+    "median_sqm": 2377.57,
+    "min_sqm": 2377.57,
+    "max_sqm": 2377.57
+  },
+  "JANUARIA, MG": {
+    "count": 1,
+    "avg_sqm": 2140.49,
+    "median_sqm": 2140.49,
+    "min_sqm": 2140.49,
+    "max_sqm": 2140.49
+  },
+  "CONCEICAO DA APARECIDA, MG": {
+    "count": 1,
+    "avg_sqm": 2668.97,
+    "median_sqm": 2668.97,
+    "min_sqm": 2668.97,
+    "max_sqm": 2668.97
+  },
+  "PRESIDENTE OLEGARIO, MG": {
+    "count": 1,
+    "avg_sqm": 3392.48,
+    "median_sqm": 3392.48,
+    "min_sqm": 3392.48,
+    "max_sqm": 3392.48
+  },
+  "PRATA, MG": {
+    "count": 1,
+    "avg_sqm": 2481.39,
+    "median_sqm": 2481.39,
+    "min_sqm": 2481.39,
+    "max_sqm": 2481.39
+  },
+  "SAO FRANCISCO, MG": {
+    "count": 1,
+    "avg_sqm": 2443.44,
+    "median_sqm": 2443.44,
+    "min_sqm": 2443.44,
+    "max_sqm": 2443.44
+  },
+  "VISCONDE DO RIO BRANCO, MG": {
+    "count": 1,
+    "avg_sqm": 1960.13,
+    "median_sqm": 1960.13,
+    "min_sqm": 1960.13,
+    "max_sqm": 1960.13
+  },
+  "BAMBUI, MG": {
+    "count": 1,
+    "avg_sqm": 1396.12,
+    "median_sqm": 1396.12,
+    "min_sqm": 1396.12,
+    "max_sqm": 1396.12
+  },
+  "ELOI MENDES, MG": {
+    "count": 1,
+    "avg_sqm": 2641.17,
+    "median_sqm": 2641.17,
+    "min_sqm": 2641.17,
+    "max_sqm": 2641.17
+  },
+  "GUIMARANIA, MG": {
+    "count": 11,
+    "avg_sqm": 2979.67,
+    "median_sqm": 2984.01,
+    "min_sqm": 2697.54,
+    "max_sqm": 3222.73
+  },
+  "FORMOSO, MG": {
+    "count": 1,
+    "avg_sqm": 1543.74,
+    "median_sqm": 1543.74,
+    "min_sqm": 1543.74,
+    "max_sqm": 1543.74
+  },
+  "PEDRA AZUL, MG": {
+    "count": 1,
+    "avg_sqm": 1530.47,
+    "median_sqm": 1530.47,
+    "min_sqm": 1530.47,
+    "max_sqm": 1530.47
+  },
+  "JUIZ DE FORA, MG": {
+    "count": 5,
+    "avg_sqm": 2637.38,
+    "median_sqm": 2534.53,
+    "min_sqm": 1632.49,
+    "max_sqm": 3487.49
+  },
+  "ESMERALDAS, MG": {
+    "count": 3,
+    "avg_sqm": 1615.99,
+    "median_sqm": 1544.44,
+    "min_sqm": 1020.62,
+    "max_sqm": 2282.92
+  },
+  "CAMPO BELO, MG": {
+    "count": 1,
+    "avg_sqm": 3219.47,
+    "median_sqm": 3219.47,
+    "min_sqm": 3219.47,
+    "max_sqm": 3219.47
+  },
+  "AIMORES, MG": {
+    "count": 1,
+    "avg_sqm": 2751.72,
+    "median_sqm": 2751.72,
+    "min_sqm": 2751.72,
+    "max_sqm": 2751.72
+  },
+  "IGUATAMA, MG": {
+    "count": 1,
+    "avg_sqm": 1765.54,
+    "median_sqm": 1765.54,
+    "min_sqm": 1765.54,
+    "max_sqm": 1765.54
+  },
+  "DIVINOPOLIS, MG": {
+    "count": 1,
+    "avg_sqm": 1706.16,
+    "median_sqm": 1706.16,
+    "min_sqm": 1706.16,
+    "max_sqm": 1706.16
+  },
+  "FELIXLANDIA, MG": {
+    "count": 1,
+    "avg_sqm": 3373.02,
+    "median_sqm": 3373.02,
+    "min_sqm": 3373.02,
+    "max_sqm": 3373.02
+  },
+  "UBERLANDIA, MG": {
+    "count": 1,
+    "avg_sqm": 2729.26,
+    "median_sqm": 2729.26,
+    "min_sqm": 2729.26,
+    "max_sqm": 2729.26
+  },
+  "VARGINHA, MG": {
+    "count": 1,
+    "avg_sqm": 1450.53,
+    "median_sqm": 1450.53,
+    "min_sqm": 1450.53,
+    "max_sqm": 1450.53
+  },
+  "DOUTOR CAMARGO, PR": {
+    "count": 1,
+    "avg_sqm": 3323.73,
+    "median_sqm": 3323.73,
+    "min_sqm": 3323.73,
+    "max_sqm": 3323.73
+  },
+  "IBAITI, PR": {
+    "count": 1,
+    "avg_sqm": 2817.14,
+    "median_sqm": 2817.14,
+    "min_sqm": 2817.14,
+    "max_sqm": 2817.14
+  },
+  "LUPIONOPOLIS, PR": {
+    "count": 1,
+    "avg_sqm": 2138.95,
+    "median_sqm": 2138.95,
+    "min_sqm": 2138.95,
+    "max_sqm": 2138.95
+  },
+  "CAMBIRA, PR": {
+    "count": 1,
+    "avg_sqm": 3209.88,
+    "median_sqm": 3209.88,
+    "min_sqm": 3209.88,
+    "max_sqm": 3209.88
+  },
+  "CENTENARIO DO SUL, PR": {
+    "count": 2,
+    "avg_sqm": 3191.03,
+    "median_sqm": 3322.84,
+    "min_sqm": 3059.21,
+    "max_sqm": 3322.84
+  },
+  "PEROLA, PR": {
+    "count": 2,
+    "avg_sqm": 1912.92,
+    "median_sqm": 2332.81,
+    "min_sqm": 1493.04,
+    "max_sqm": 2332.81
+  },
+  "JAGUAPITA, PR": {
+    "count": 1,
+    "avg_sqm": 3717.89,
+    "median_sqm": 3717.89,
+    "min_sqm": 3717.89,
+    "max_sqm": 3717.89
+  },
+  "JANDAIA DO SUL, PR": {
+    "count": 1,
+    "avg_sqm": 2093.44,
+    "median_sqm": 2093.44,
+    "min_sqm": 2093.44,
+    "max_sqm": 2093.44
+  },
+  "APUCARANA, PR": {
+    "count": 2,
+    "avg_sqm": 2982.45,
+    "median_sqm": 2991.09,
+    "min_sqm": 2973.8,
+    "max_sqm": 2991.09
+  },
+  "PRADO FERREIRA, PR": {
+    "count": 1,
+    "avg_sqm": 2464.17,
+    "median_sqm": 2464.17,
+    "min_sqm": 2464.17,
+    "max_sqm": 2464.17
+  },
+  "JESUITAS, PR": {
+    "count": 1,
+    "avg_sqm": 2451.84,
+    "median_sqm": 2451.84,
+    "min_sqm": 2451.84,
+    "max_sqm": 2451.84
+  },
+  "TAPEJARA, PR": {
+    "count": 2,
+    "avg_sqm": 2176.58,
+    "median_sqm": 2432.11,
+    "min_sqm": 1921.05,
+    "max_sqm": 2432.11
+  },
+  "SANTA ISABEL DO IVAI, PR": {
+    "count": 1,
+    "avg_sqm": 2447.55,
+    "median_sqm": 2447.55,
+    "min_sqm": 2447.55,
+    "max_sqm": 2447.55
+  },
+  "TERRA BOA, PR": {
+    "count": 1,
+    "avg_sqm": 3039.04,
+    "median_sqm": 3039.04,
+    "min_sqm": 3039.04,
+    "max_sqm": 3039.04
+  },
+  "MANDAGUACU, PR": {
+    "count": 2,
+    "avg_sqm": 2817.67,
+    "median_sqm": 3473.44,
+    "min_sqm": 2161.9,
+    "max_sqm": 3473.44
+  },
+  "SANTO ANTONIO DA PLATINA, PR": {
+    "count": 1,
+    "avg_sqm": 2347.73,
+    "median_sqm": 2347.73,
+    "min_sqm": 2347.73,
+    "max_sqm": 2347.73
+  },
+  "LONDRINA, PR": {
+    "count": 1,
+    "avg_sqm": 2494.11,
+    "median_sqm": 2494.11,
+    "min_sqm": 2494.11,
+    "max_sqm": 2494.11
+  },
+  "CAMBE, PR": {
+    "count": 1,
+    "avg_sqm": 1657.51,
+    "median_sqm": 1657.51,
+    "min_sqm": 1657.51,
+    "max_sqm": 1657.51
+  },
+  "PONTA GROSSA, PR": {
+    "count": 1,
+    "avg_sqm": 3779.59,
+    "median_sqm": 3779.59,
+    "min_sqm": 3779.59,
+    "max_sqm": 3779.59
+  },
+  "ARAPONGAS, PR": {
+    "count": 2,
+    "avg_sqm": 3479.08,
+    "median_sqm": 3742.65,
+    "min_sqm": 3215.51,
+    "max_sqm": 3742.65
+  },
+  "ROLANDIA, PR": {
+    "count": 1,
+    "avg_sqm": 2507.52,
+    "median_sqm": 2507.52,
+    "min_sqm": 2507.52,
+    "max_sqm": 2507.52
+  },
+  "CAMPO LARGO, PR": {
+    "count": 43,
+    "avg_sqm": 3714.76,
+    "median_sqm": 3761.89,
+    "min_sqm": 2591.14,
+    "max_sqm": 4545.45
+  },
+  "ALMIRANTE TAMANDARE, PR": {
+    "count": 1,
+    "avg_sqm": 4467.3,
+    "median_sqm": 4467.3,
+    "min_sqm": 4467.3,
+    "max_sqm": 4467.3
+  },
+  "CURITIBA, PR": {
+    "count": 1,
+    "avg_sqm": 6060.55,
+    "median_sqm": 6060.55,
+    "min_sqm": 6060.55,
+    "max_sqm": 6060.55
+  },
+  "GLORINHA, RS": {
+    "count": 1,
+    "avg_sqm": 3457.33,
+    "median_sqm": 3457.33,
+    "min_sqm": 3457.33,
+    "max_sqm": 3457.33
+  },
+  "CIDREIRA, RS": {
+    "count": 2,
+    "avg_sqm": 2431.46,
+    "median_sqm": 2960.75,
+    "min_sqm": 1902.17,
+    "max_sqm": 2960.75
+  },
+  "BAGE, RS": {
+    "count": 1,
+    "avg_sqm": 2137.15,
+    "median_sqm": 2137.15,
+    "min_sqm": 2137.15,
+    "max_sqm": 2137.15
+  },
+  "MARAU, RS": {
+    "count": 1,
+    "avg_sqm": 2256.41,
+    "median_sqm": 2256.41,
+    "min_sqm": 2256.41,
+    "max_sqm": 2256.41
+  },
+  "PELOTAS, RS": {
+    "count": 11,
+    "avg_sqm": 2574.82,
+    "median_sqm": 2328.03,
+    "min_sqm": 1394.44,
+    "max_sqm": 3710.71
+  },
+  "PAROBE, RS": {
+    "count": 1,
+    "avg_sqm": 3335.36,
+    "median_sqm": 3335.36,
+    "min_sqm": 3335.36,
+    "max_sqm": 3335.36
+  },
+  "SAO JERONIMO, RS": {
+    "count": 2,
+    "avg_sqm": 2770.32,
+    "median_sqm": 2870.91,
+    "min_sqm": 2669.74,
+    "max_sqm": 2870.91
+  },
+  "PORTAO, RS": {
+    "count": 1,
+    "avg_sqm": 2924.58,
+    "median_sqm": 2924.58,
+    "min_sqm": 2924.58,
+    "max_sqm": 2924.58
+  },
+  "CASCA, RS": {
+    "count": 1,
+    "avg_sqm": 3262.75,
+    "median_sqm": 3262.75,
+    "min_sqm": 3262.75,
+    "max_sqm": 3262.75
+  },
+  "SANANDUVA, RS": {
+    "count": 1,
+    "avg_sqm": 3694.13,
+    "median_sqm": 3694.13,
+    "min_sqm": 3694.13,
+    "max_sqm": 3694.13
+  },
+  "CANOAS, RS": {
+    "count": 1,
+    "avg_sqm": 3034.55,
+    "median_sqm": 3034.55,
+    "min_sqm": 3034.55,
+    "max_sqm": 3034.55
+  },
+  "PORTO ALEGRE, RS": {
+    "count": 21,
+    "avg_sqm": 1942.13,
+    "median_sqm": 1790.27,
+    "min_sqm": 741.15,
+    "max_sqm": 3991.1
+  },
+  "CAPAO DO LEAO, RS": {
+    "count": 1,
+    "avg_sqm": 2586.21,
+    "median_sqm": 2586.21,
+    "min_sqm": 2586.21,
+    "max_sqm": 2586.21
+  },
+  "VIAMAO, RS": {
+    "count": 1,
+    "avg_sqm": 2328.02,
+    "median_sqm": 2328.02,
+    "min_sqm": 2328.02,
+    "max_sqm": 2328.02
+  },
+  "SALVADOR DO SUL, RS": {
+    "count": 1,
+    "avg_sqm": 2952.38,
+    "median_sqm": 2952.38,
+    "min_sqm": 2952.38,
+    "max_sqm": 2952.38
+  },
+  "NOVA SANTA RITA, RS": {
+    "count": 1,
+    "avg_sqm": 4334.24,
+    "median_sqm": 4334.24,
+    "min_sqm": 4334.24,
+    "max_sqm": 4334.24
+  },
+  "CACHOEIRA DO SUL, RS": {
+    "count": 1,
+    "avg_sqm": 2368.5,
+    "median_sqm": 2368.5,
+    "min_sqm": 2368.5,
+    "max_sqm": 2368.5
+  },
+  "CHARQUEADAS, RS": {
+    "count": 1,
+    "avg_sqm": 2149.68,
+    "median_sqm": 2149.68,
+    "min_sqm": 2149.68,
+    "max_sqm": 2149.68
+  },
+  "JAGUARAO, RS": {
+    "count": 1,
+    "avg_sqm": 2627.26,
+    "median_sqm": 2627.26,
+    "min_sqm": 2627.26,
+    "max_sqm": 2627.26
+  },
+  "CAPAO DA CANOA, RS": {
+    "count": 1,
+    "avg_sqm": 4826.96,
+    "median_sqm": 4826.96,
+    "min_sqm": 4826.96,
+    "max_sqm": 4826.96
+  },
+  "RIO GRANDE, RS": {
+    "count": 1,
+    "avg_sqm": 2905.46,
+    "median_sqm": 2905.46,
+    "min_sqm": 2905.46,
+    "max_sqm": 2905.46
+  },
+  "ALVORADA, RS": {
+    "count": 1,
+    "avg_sqm": 3020.3,
+    "median_sqm": 3020.3,
+    "min_sqm": 3020.3,
+    "max_sqm": 3020.3
+  },
+  "CAMAQUA, RS": {
+    "count": 1,
+    "avg_sqm": 1539.14,
+    "median_sqm": 1539.14,
+    "min_sqm": 1539.14,
+    "max_sqm": 1539.14
+  },
+  "SAO LEOPOLDO, RS": {
+    "count": 1,
+    "avg_sqm": 2769.7,
+    "median_sqm": 2769.7,
+    "min_sqm": 2769.7,
+    "max_sqm": 2769.7
+  },
+  "NOVO HAMBURGO, RS": {
+    "count": 3,
+    "avg_sqm": 2858.34,
+    "median_sqm": 2464.1,
+    "min_sqm": 2388.51,
+    "max_sqm": 3722.41
+  },
+  "SANTO ANGELO, RS": {
+    "count": 1,
+    "avg_sqm": 2451.46,
+    "median_sqm": 2451.46,
+    "min_sqm": 2451.46,
+    "max_sqm": 2451.46
+  },
+  "CAMARGO, RS": {
+    "count": 1,
+    "avg_sqm": 3827.94,
+    "median_sqm": 3827.94,
+    "min_sqm": 3827.94,
+    "max_sqm": 3827.94
+  },
+  "PALMEIRA DAS MISSOES, RS": {
+    "count": 1,
+    "avg_sqm": 2498.49,
+    "median_sqm": 2498.49,
+    "min_sqm": 2498.49,
+    "max_sqm": 2498.49
+  },
+  "CACAPAVA DO SUL, RS": {
+    "count": 1,
+    "avg_sqm": 1984.13,
+    "median_sqm": 1984.13,
+    "min_sqm": 1984.13,
+    "max_sqm": 1984.13
+  },
+  "IJUI, RS": {
+    "count": 1,
+    "avg_sqm": 3175.72,
+    "median_sqm": 3175.72,
+    "min_sqm": 3175.72,
+    "max_sqm": 3175.72
+  },
+  "CIDADE OCIDENTAL, GO": {
+    "count": 11,
+    "avg_sqm": 1368.48,
+    "median_sqm": 1259.74,
+    "min_sqm": 1042.56,
+    "max_sqm": 1801.15
+  },
+  "TRINDADE, GO": {
+    "count": 3,
+    "avg_sqm": 2426.13,
+    "median_sqm": 2376.71,
+    "min_sqm": 1757.97,
+    "max_sqm": 3143.71
+  },
+  "VALPARAISO DE GOIAS, GO": {
+    "count": 8,
+    "avg_sqm": 1774.97,
+    "median_sqm": 1734.49,
+    "min_sqm": 1184.29,
+    "max_sqm": 2346.72
+  },
+  "PADRE BERNARDO, GO": {
+    "count": 24,
+    "avg_sqm": 1833.37,
+    "median_sqm": 1690.34,
+    "min_sqm": 1253.86,
+    "max_sqm": 4084.2
+  },
+  "LUZIANIA, GO": {
+    "count": 4,
+    "avg_sqm": 1534.66,
+    "median_sqm": 1555.31,
+    "min_sqm": 644.41,
+    "max_sqm": 2509.19
+  },
+  "COCALZINHO DE GOIAS, GO": {
+    "count": 53,
+    "avg_sqm": 1973.49,
+    "median_sqm": 2006.93,
+    "min_sqm": 816.15,
+    "max_sqm": 2919.41
+  },
+  "ANAPOLIS, GO": {
+    "count": 1,
+    "avg_sqm": 3166.32,
+    "median_sqm": 3166.32,
+    "min_sqm": 3166.32,
+    "max_sqm": 3166.32
+  },
+  "CAMPOS BELOS, GO": {
+    "count": 2,
+    "avg_sqm": 1502.99,
+    "median_sqm": 1720.0,
+    "min_sqm": 1285.99,
+    "max_sqm": 1720.0
+  },
+  "NOVO GAMA, GO": {
+    "count": 3,
+    "avg_sqm": 1640.76,
+    "median_sqm": 1684.07,
+    "min_sqm": 1481.13,
+    "max_sqm": 1757.08
+  },
+  "SANTO ANTONIO DO DESCOBERTO, GO": {
+    "count": 5,
+    "avg_sqm": 2014.74,
+    "median_sqm": 1925.72,
+    "min_sqm": 1645.59,
+    "max_sqm": 2729.95
+  },
+  "PLANALTINA, GO": {
+    "count": 3,
+    "avg_sqm": 2320.34,
+    "median_sqm": 2174.02,
+    "min_sqm": 2104.14,
+    "max_sqm": 2682.86
+  },
+  "BRAZABRANTES, GO": {
+    "count": 1,
+    "avg_sqm": 2538.99,
+    "median_sqm": 2538.99,
+    "min_sqm": 2538.99,
+    "max_sqm": 2538.99
+  },
+  "SANTA BARBARA DE GOIAS, GO": {
+    "count": 1,
+    "avg_sqm": 1154.26,
+    "median_sqm": 1154.26,
+    "min_sqm": 1154.26,
+    "max_sqm": 1154.26
+  },
+  "MAIRIPOTABA, GO": {
+    "count": 1,
+    "avg_sqm": 1713.95,
+    "median_sqm": 1713.95,
+    "min_sqm": 1713.95,
+    "max_sqm": 1713.95
+  },
+  "AGUAS LINDAS DE GOIAS, GO": {
+    "count": 2,
+    "avg_sqm": 1494.06,
+    "median_sqm": 2173.13,
+    "min_sqm": 814.98,
+    "max_sqm": 2173.13
+  },
+  "INDIARA, GO": {
+    "count": 1,
+    "avg_sqm": 2039.33,
+    "median_sqm": 2039.33,
+    "min_sqm": 2039.33,
+    "max_sqm": 2039.33
+  }
+}

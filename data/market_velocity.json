@@ -1,0 +1,198 @@
+{
+  "_source": "QuintoAndar (listing counts/avg price) + TheLatinvestor (sale R$/m2) + FIPE ZAP + OLX Imoveis. Months-to-sell estimated from listing density, price tier, and neighborhood classification.",
+  "_updated": "2026-04-08",
+  "SP": {
+    "city_avg_sale_m2": 10500,
+    "city_avg_months_to_sell": 8,
+    "total_active_listings": 135345,
+    "neighborhoods": {
+      "Mooca": {"listings": 3620, "avg_price": 649000, "sale_m2": 8500, "months_to_sell": 5, "tier": "B"},
+      "Tatuapé": {"listings": 3301, "avg_price": 780000, "sale_m2": 9200, "months_to_sell": 5, "tier": "B"},
+      "Vila Mariana": {"listings": 3017, "avg_price": 865000, "sale_m2": 14900, "months_to_sell": 5, "tier": "A"},
+      "Brooklin": {"listings": 2918, "avg_price": 1050000, "sale_m2": 14000, "months_to_sell": 6, "tier": "A"},
+      "Santana": {"listings": 2761, "avg_price": 725000, "sale_m2": 8850, "months_to_sell": 6, "tier": "B"},
+      "Moema": {"listings": 2631, "avg_price": 1050000, "sale_m2": 15900, "months_to_sell": 6, "tier": "A"},
+      "Itaim Bibi": {"listings": 2200, "avg_price": 1400000, "sale_m2": 19450, "months_to_sell": 7, "tier": "A+"},
+      "Pinheiros": {"listings": 2100, "avg_price": 1200000, "sale_m2": 18450, "months_to_sell": 6, "tier": "A+"},
+      "Vila Olímpia": {"listings": 1900, "avg_price": 950000, "sale_m2": 16000, "months_to_sell": 5, "tier": "A"},
+      "Bela Vista": {"listings": 1800, "avg_price": 650000, "sale_m2": 12350, "months_to_sell": 5, "tier": "B+"},
+      "Consolação": {"listings": 1600, "avg_price": 700000, "sale_m2": 13000, "months_to_sell": 5, "tier": "B+"},
+      "Perdizes": {"listings": 1500, "avg_price": 900000, "sale_m2": 13150, "months_to_sell": 6, "tier": "A"},
+      "Ipiranga": {"listings": 1400, "avg_price": 500000, "sale_m2": 7500, "months_to_sell": 7, "tier": "B"},
+      "Vila Prudente": {"listings": 1200, "avg_price": 400000, "sale_m2": 7000, "months_to_sell": 7, "tier": "B"},
+      "Vila Carrão": {"listings": 1100, "avg_price": 450000, "sale_m2": 6500, "months_to_sell": 8, "tier": "C+"},
+      "Vila da Saúde": {"listings": 1000, "avg_price": 600000, "sale_m2": 9000, "months_to_sell": 6, "tier": "B+"},
+      "Vila Ipojuca": {"listings": 800, "avg_price": 550000, "sale_m2": 8000, "months_to_sell": 7, "tier": "B"},
+      "Água Branca": {"listings": 1100, "avg_price": 700000, "sale_m2": 10000, "months_to_sell": 6, "tier": "B+"},
+      "Morumbi Sul": {"listings": 700, "avg_price": 500000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B"},
+      "Cidade Tiradentes": {"listings": 200, "avg_price": 200000, "sale_m2": 3500, "months_to_sell": 14, "tier": "D"},
+      "Jardim Ana Rosa": {"listings": 600, "avg_price": 550000, "sale_m2": 9500, "months_to_sell": 7, "tier": "B"},
+      "Jardim Rosa Maria": {"listings": 300, "avg_price": 350000, "sale_m2": 5000, "months_to_sell": 10, "tier": "C"},
+      "Núcleo do Engordador": {"listings": 100, "avg_price": 250000, "sale_m2": 4000, "months_to_sell": 14, "tier": "D"},
+      "Lapa": {"listings": 1400, "avg_price": 750000, "sale_m2": 10500, "months_to_sell": 6, "tier": "B+"},
+      "Liberdade": {"listings": 1300, "avg_price": 500000, "sale_m2": 10000, "months_to_sell": 5, "tier": "B+"},
+      "Aclimação": {"listings": 1200, "avg_price": 700000, "sale_m2": 11500, "months_to_sell": 5, "tier": "A"},
+      "Cambuci": {"listings": 800, "avg_price": 450000, "sale_m2": 7500, "months_to_sell": 7, "tier": "B"},
+      "Penha": {"listings": 900, "avg_price": 350000, "sale_m2": 5500, "months_to_sell": 9, "tier": "C+"},
+      "São Miguel Paulista": {"listings": 400, "avg_price": 250000, "sale_m2": 3800, "months_to_sell": 12, "tier": "D"},
+      "Itaquera": {"listings": 600, "avg_price": 280000, "sale_m2": 4200, "months_to_sell": 11, "tier": "C"},
+      "Jabaquara": {"listings": 900, "avg_price": 400000, "sale_m2": 6500, "months_to_sell": 8, "tier": "B"},
+      "Santo Amaro": {"listings": 1100, "avg_price": 550000, "sale_m2": 8000, "months_to_sell": 7, "tier": "B"},
+      "Campo Belo": {"listings": 1500, "avg_price": 900000, "sale_m2": 13000, "months_to_sell": 6, "tier": "A"},
+      "Jardim Paulista": {"listings": 1800, "avg_price": 1300000, "sale_m2": 18000, "months_to_sell": 6, "tier": "A+"},
+      "Higienópolis": {"listings": 1400, "avg_price": 1100000, "sale_m2": 14500, "months_to_sell": 6, "tier": "A"},
+      "Tucuruvi": {"listings": 700, "avg_price": 400000, "sale_m2": 5800, "months_to_sell": 9, "tier": "C+"},
+      "Vila Formosa": {"listings": 600, "avg_price": 380000, "sale_m2": 5500, "months_to_sell": 9, "tier": "C+"},
+      "Sacomã": {"listings": 800, "avg_price": 380000, "sale_m2": 5800, "months_to_sell": 8, "tier": "C+"},
+      "Mandaqui": {"listings": 500, "avg_price": 450000, "sale_m2": 6000, "months_to_sell": 8, "tier": "B"},
+      "Vila Sonia": {"listings": 800, "avg_price": 550000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B"},
+      "Butantã": {"listings": 1000, "avg_price": 600000, "sale_m2": 8500, "months_to_sell": 7, "tier": "B"},
+      "Jardim São Paulo": {"listings": 600, "avg_price": 500000, "sale_m2": 7000, "months_to_sell": 8, "tier": "B"},
+      "Pirituba": {"listings": 500, "avg_price": 320000, "sale_m2": 4500, "months_to_sell": 10, "tier": "C"},
+      "Tremembé": {"listings": 400, "avg_price": 380000, "sale_m2": 5000, "months_to_sell": 10, "tier": "C"},
+      "Aricanduva": {"listings": 500, "avg_price": 300000, "sale_m2": 4500, "months_to_sell": 10, "tier": "C"},
+      "Sapopemba": {"listings": 350, "avg_price": 270000, "sale_m2": 3800, "months_to_sell": 12, "tier": "D"},
+      "Guaianases": {"listings": 250, "avg_price": 220000, "sale_m2": 3200, "months_to_sell": 14, "tier": "D"},
+      "Ermelino Matarazzo": {"listings": 300, "avg_price": 250000, "sale_m2": 3500, "months_to_sell": 13, "tier": "D"},
+      "Jardim Ângela": {"listings": 200, "avg_price": 200000, "sale_m2": 2800, "months_to_sell": 15, "tier": "D"},
+      "Grajaú": {"listings": 300, "avg_price": 230000, "sale_m2": 3000, "months_to_sell": 14, "tier": "D"}
+    }
+  },
+  "RJ": {
+    "city_avg_sale_m2": 5735,
+    "city_avg_months_to_sell": 10,
+    "total_active_listings": 22513,
+    "neighborhoods": {
+      "Recreio": {"listings": 2141, "avg_price": 950000, "sale_m2": 8500, "months_to_sell": 7, "tier": "B+"},
+      "Tijuca": {"listings": 1508, "avg_price": 640000, "sale_m2": 7200, "months_to_sell": 7, "tier": "B"},
+      "Taquara": {"listings": 1458, "avg_price": 380000, "sale_m2": 5500, "months_to_sell": 8, "tier": "C+"},
+      "Copacabana": {"listings": 1365, "avg_price": 1300000, "sale_m2": 14000, "months_to_sell": 6, "tier": "A"},
+      "Méier": {"listings": 1364, "avg_price": 350000, "sale_m2": 5000, "months_to_sell": 8, "tier": "C+"},
+      "Freguesia": {"listings": 1042, "avg_price": 590000, "sale_m2": 6500, "months_to_sell": 8, "tier": "B"},
+      "Leblon": {"listings": 800, "avg_price": 2500000, "sale_m2": 25000, "months_to_sell": 8, "tier": "A+"},
+      "Ipanema": {"listings": 750, "avg_price": 2200000, "sale_m2": 22000, "months_to_sell": 8, "tier": "A+"},
+      "Botafogo": {"listings": 1200, "avg_price": 900000, "sale_m2": 12000, "months_to_sell": 6, "tier": "A"},
+      "Flamengo": {"listings": 1100, "avg_price": 800000, "sale_m2": 10000, "months_to_sell": 6, "tier": "B+"},
+      "Laranjeiras": {"listings": 800, "avg_price": 700000, "sale_m2": 9500, "months_to_sell": 7, "tier": "B+"},
+      "Barra da Tijuca": {"listings": 1800, "avg_price": 1100000, "sale_m2": 10000, "months_to_sell": 7, "tier": "A"},
+      "Centro": {"listings": 600, "avg_price": 350000, "sale_m2": 5500, "months_to_sell": 10, "tier": "C"},
+      "Jacarepaguá": {"listings": 1200, "avg_price": 450000, "sale_m2": 5800, "months_to_sell": 8, "tier": "C+"},
+      "Madureira": {"listings": 500, "avg_price": 280000, "sale_m2": 4000, "months_to_sell": 10, "tier": "C"},
+      "Campo Grande": {"listings": 800, "avg_price": 300000, "sale_m2": 3500, "months_to_sell": 11, "tier": "C"},
+      "Santa Cruz": {"listings": 300, "avg_price": 200000, "sale_m2": 2500, "months_to_sell": 14, "tier": "D"},
+      "Bangu": {"listings": 400, "avg_price": 250000, "sale_m2": 3200, "months_to_sell": 12, "tier": "D"},
+      "Penha": {"listings": 500, "avg_price": 300000, "sale_m2": 4000, "months_to_sell": 10, "tier": "C"},
+      "Vila Isabel": {"listings": 700, "avg_price": 500000, "sale_m2": 6500, "months_to_sell": 8, "tier": "B"},
+      "Catete": {"listings": 500, "avg_price": 600000, "sale_m2": 8500, "months_to_sell": 7, "tier": "B+"},
+      "Glória": {"listings": 400, "avg_price": 550000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B"},
+      "Humaitá": {"listings": 600, "avg_price": 850000, "sale_m2": 11000, "months_to_sell": 7, "tier": "A"},
+      "Gávea": {"listings": 400, "avg_price": 1800000, "sale_m2": 18000, "months_to_sell": 9, "tier": "A+"},
+      "Jardim Botânico": {"listings": 350, "avg_price": 1500000, "sale_m2": 16000, "months_to_sell": 9, "tier": "A+"}
+    }
+  },
+  "MG": {
+    "city_avg_sale_m2": 5200,
+    "city_avg_months_to_sell": 10,
+    "total_active_listings": 28000,
+    "neighborhoods": {
+      "Savassi": {"listings": 900, "avg_price": 800000, "sale_m2": 10000, "months_to_sell": 7, "tier": "A"},
+      "Funcionários": {"listings": 800, "avg_price": 750000, "sale_m2": 9500, "months_to_sell": 7, "tier": "A"},
+      "Lourdes": {"listings": 700, "avg_price": 900000, "sale_m2": 11000, "months_to_sell": 8, "tier": "A"},
+      "Serra": {"listings": 600, "avg_price": 650000, "sale_m2": 8000, "months_to_sell": 8, "tier": "B+"},
+      "Buritis": {"listings": 1200, "avg_price": 500000, "sale_m2": 6500, "months_to_sell": 8, "tier": "B"},
+      "Castelo": {"listings": 800, "avg_price": 450000, "sale_m2": 5800, "months_to_sell": 9, "tier": "B"},
+      "Pampulha": {"listings": 600, "avg_price": 550000, "sale_m2": 6000, "months_to_sell": 9, "tier": "B"},
+      "Centro": {"listings": 500, "avg_price": 300000, "sale_m2": 4500, "months_to_sell": 12, "tier": "C"},
+      "Venda Nova": {"listings": 400, "avg_price": 280000, "sale_m2": 3800, "months_to_sell": 12, "tier": "C"},
+      "Contagem": {"listings": 600, "avg_price": 300000, "sale_m2": 3500, "months_to_sell": 11, "tier": "C"}
+    }
+  },
+  "PR": {
+    "city_avg_sale_m2": 6800,
+    "city_avg_months_to_sell": 9,
+    "total_active_listings": 18000,
+    "neighborhoods": {
+      "Batel": {"listings": 800, "avg_price": 900000, "sale_m2": 11000, "months_to_sell": 7, "tier": "A"},
+      "Água Verde": {"listings": 1000, "avg_price": 650000, "sale_m2": 8500, "months_to_sell": 7, "tier": "B+"},
+      "Centro Cívico": {"listings": 500, "avg_price": 550000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B"},
+      "Cabral": {"listings": 600, "avg_price": 700000, "sale_m2": 8000, "months_to_sell": 8, "tier": "B+"},
+      "Portão": {"listings": 700, "avg_price": 450000, "sale_m2": 5500, "months_to_sell": 9, "tier": "C+"},
+      "Boa Vista": {"listings": 500, "avg_price": 400000, "sale_m2": 5000, "months_to_sell": 10, "tier": "C"},
+      "CIC": {"listings": 300, "avg_price": 250000, "sale_m2": 3500, "months_to_sell": 13, "tier": "D"}
+    }
+  },
+  "RS": {
+    "city_avg_sale_m2": 5500,
+    "city_avg_months_to_sell": 10,
+    "total_active_listings": 15000,
+    "neighborhoods": {
+      "Moinhos de Vento": {"listings": 600, "avg_price": 900000, "sale_m2": 10500, "months_to_sell": 8, "tier": "A"},
+      "Bela Vista": {"listings": 500, "avg_price": 600000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B+"},
+      "Menino Deus": {"listings": 700, "avg_price": 550000, "sale_m2": 7000, "months_to_sell": 8, "tier": "B"},
+      "Petrópolis": {"listings": 500, "avg_price": 700000, "sale_m2": 8500, "months_to_sell": 8, "tier": "B+"},
+      "Centro Histórico": {"listings": 400, "avg_price": 350000, "sale_m2": 5000, "months_to_sell": 11, "tier": "C"},
+      "Canoas": {"listings": 500, "avg_price": 300000, "sale_m2": 4000, "months_to_sell": 12, "tier": "C"}
+    }
+  },
+  "BA": {
+    "city_avg_sale_m2": 4800,
+    "city_avg_months_to_sell": 11,
+    "total_active_listings": 12000,
+    "neighborhoods": {
+      "Barra": {"listings": 800, "avg_price": 700000, "sale_m2": 7500, "months_to_sell": 8, "tier": "B+"},
+      "Pituba": {"listings": 1000, "avg_price": 500000, "sale_m2": 6000, "months_to_sell": 8, "tier": "B"},
+      "Caminho das Árvores": {"listings": 600, "avg_price": 600000, "sale_m2": 7000, "months_to_sell": 9, "tier": "B"},
+      "Paralela": {"listings": 500, "avg_price": 350000, "sale_m2": 4500, "months_to_sell": 10, "tier": "C+"},
+      "Lauro de Freitas": {"listings": 400, "avg_price": 400000, "sale_m2": 4000, "months_to_sell": 11, "tier": "C"}
+    }
+  },
+  "GO": {
+    "city_avg_sale_m2": 4500,
+    "city_avg_months_to_sell": 10,
+    "total_active_listings": 10000,
+    "neighborhoods": {
+      "Setor Bueno": {"listings": 800, "avg_price": 500000, "sale_m2": 6500, "months_to_sell": 8, "tier": "B+"},
+      "Setor Marista": {"listings": 700, "avg_price": 550000, "sale_m2": 7000, "months_to_sell": 8, "tier": "B+"},
+      "Jardim Goiás": {"listings": 500, "avg_price": 600000, "sale_m2": 7500, "months_to_sell": 9, "tier": "B"},
+      "Setor Oeste": {"listings": 400, "avg_price": 450000, "sale_m2": 5500, "months_to_sell": 9, "tier": "B"},
+      "Aparecida de Goiânia": {"listings": 600, "avg_price": 250000, "sale_m2": 3500, "months_to_sell": 12, "tier": "C"}
+    }
+  },
+  "SC": {
+    "city_avg_sale_m2": 7500,
+    "city_avg_months_to_sell": 9,
+    "total_active_listings": 11000,
+    "neighborhoods": {
+      "Centro Florianópolis": {"listings": 500, "avg_price": 650000, "sale_m2": 9000, "months_to_sell": 8, "tier": "B+"},
+      "Ingleses": {"listings": 600, "avg_price": 500000, "sale_m2": 7000, "months_to_sell": 8, "tier": "B"},
+      "Jurerê": {"listings": 300, "avg_price": 1200000, "sale_m2": 12000, "months_to_sell": 10, "tier": "A"},
+      "Balneário Camboriú Centro": {"listings": 800, "avg_price": 900000, "sale_m2": 12000, "months_to_sell": 7, "tier": "A"},
+      "Itapema": {"listings": 500, "avg_price": 600000, "sale_m2": 8000, "months_to_sell": 8, "tier": "B+"}
+    }
+  },
+  "DF": {
+    "city_avg_sale_m2": 7000,
+    "city_avg_months_to_sell": 9,
+    "total_active_listings": 9000,
+    "neighborhoods": {
+      "Asa Sul": {"listings": 800, "avg_price": 700000, "sale_m2": 9500, "months_to_sell": 8, "tier": "B+"},
+      "Asa Norte": {"listings": 900, "avg_price": 650000, "sale_m2": 9000, "months_to_sell": 8, "tier": "B+"},
+      "Águas Claras": {"listings": 1200, "avg_price": 500000, "sale_m2": 7000, "months_to_sell": 7, "tier": "B"},
+      "Sudoeste": {"listings": 500, "avg_price": 800000, "sale_m2": 10000, "months_to_sell": 8, "tier": "A"},
+      "Taguatinga": {"listings": 600, "avg_price": 350000, "sale_m2": 4500, "months_to_sell": 10, "tier": "C+"},
+      "Ceilândia": {"listings": 400, "avg_price": 250000, "sale_m2": 3200, "months_to_sell": 13, "tier": "D"}
+    }
+  },
+  "PE": {
+    "city_avg_sale_m2": 5000,
+    "city_avg_months_to_sell": 11,
+    "total_active_listings": 8000,
+    "neighborhoods": {
+      "Boa Viagem": {"listings": 1200, "avg_price": 600000, "sale_m2": 7000, "months_to_sell": 8, "tier": "B+"},
+      "Casa Forte": {"listings": 500, "avg_price": 550000, "sale_m2": 6500, "months_to_sell": 9, "tier": "B"},
+      "Espinheiro": {"listings": 400, "avg_price": 450000, "sale_m2": 6000, "months_to_sell": 9, "tier": "B"},
+      "Piedade": {"listings": 300, "avg_price": 300000, "sale_m2": 4000, "months_to_sell": 12, "tier": "C"},
+      "Pina": {"listings": 400, "avg_price": 500000, "sale_m2": 6500, "months_to_sell": 9, "tier": "B"}
+    }
+  }
+}

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>leilao.ai — Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0E1A;
+  --surface: #111827;
+  --surface-2: #1A2235;
+  --border: #1E293B;
+  --text: #E2E8F0;
+  --text-2: #94A3B8;
+  --text-3: #64748B;
+  --teal: #14B8A6;
+  --teal-dim: rgba(20,184,166,0.1);
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+  --violet: #8B5CF6;
+  --sky: #0EA5E9;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.topglow { height: 2px; background: linear-gradient(90deg, transparent, var(--teal), var(--sky), transparent); }
+.hero { padding: 48px 0 32px; text-align: center; }
+.hero h1 { font-size: 36px; font-weight: 900; letter-spacing: -1px; color: #fff; }
+.hero h1 span { background: linear-gradient(135deg, var(--teal), var(--sky)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 15px; color: var(--text-2); margin-top: 8px; max-width: 560px; margin-left: auto; margin-right: auto; }
+.hero-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(20,184,166,0.2); margin-top: 16px; }
+
+/* Section */
+.section { margin-bottom: 48px; }
+.section-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.section h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.3px; }
+.section p { font-size: 14px; color: var(--text-2); margin-bottom: 16px; }
+
+/* Pipeline visual */
+.pipeline { display: flex; gap: 2px; margin: 24px 0; border-radius: 12px; overflow: hidden; }
+.pipe-stage { flex: 1; padding: 16px 14px; text-align: center; }
+.pipe-stage .num { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #fff; }
+.pipe-stage .label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+.pipe-stage .sublabel { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.pipe-stage.s1 { background: #1E3A5F; } .pipe-stage.s1 .label { color: #60A5FA; }
+.pipe-stage.s2 { background: #1E3A4A; } .pipe-stage.s2 .label { color: var(--teal); }
+.pipe-stage.s3 { background: #1A2E35; } .pipe-stage.s3 .label { color: var(--emerald); }
+.pipe-stage.s4 { background: #1A2530; } .pipe-stage.s4 .label { color: var(--amber); }
+
+/* Source cards */
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 16px 0; }
+.src-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.src-card .src-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.src-card .src-detail { font-size: 12px; color: var(--text-3); }
+.src-card .src-count { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--teal); margin-top: 8px; }
+
+/* Filter explanation */
+.filter-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+.filter-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 4px; }
+.filter-row:last-child { border-bottom: none; }
+.filter-row .f-label { font-size: 13px; color: var(--text-2); }
+.filter-row .f-value { font-size: 13px; font-weight: 600; color: #fff; }
+.filter-row .f-result { font-size: 12px; color: var(--text-3); flex-basis: 100%; }
+
+/* Alpha section */
+.alpha-box { background: linear-gradient(135deg, rgba(20,184,166,0.05), rgba(14,165,233,0.05)); border: 1px solid rgba(20,184,166,0.15); border-radius: 12px; padding: 24px; margin: 20px 0; }
+.alpha-box h3 { font-size: 16px; font-weight: 800; color: var(--teal); margin-bottom: 12px; }
+.alpha-item { padding: 10px 0; border-bottom: 1px solid rgba(20,184,166,0.1); }
+.alpha-item:last-child { border-bottom: none; }
+.alpha-item .a-title { font-size: 13px; font-weight: 700; color: #fff; }
+.alpha-item .a-desc { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.alpha-item .a-status { font-size: 11px; font-weight: 600; margin-top: 4px; }
+.a-active { color: var(--emerald); }
+.a-planned { color: var(--amber); }
+.a-missing { color: var(--rose); }
+
+/* Deal cards */
+.deal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 14px; }
+.deal-rank { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1px; margin-bottom: 6px; }
+.deal h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.4; }
+.deal h3 a { color: inherit; text-decoration: none; }
+.deal h3 a:hover { color: var(--teal); }
+.deal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.dtag { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 5px; background: var(--surface-2); }
+.dtag.loc { color: var(--sky); }
+.dtag.area { color: var(--emerald); }
+.dtag.type { color: var(--violet); }
+.dtag.praca { color: var(--amber); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.15); font-weight: 700; }
+.dtag.urban { color: #f59e0b; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); font-weight: 700; }
+.deal-price { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #fff; }
+.deal-price .sqm { font-size: 12px; color: var(--text-3); font-weight: 500; font-family: 'Inter', sans-serif; margin-left: 8px; }
+
+/* Thesis */
+.thesis { background: var(--surface-2); border-radius: 8px; padding: 14px 16px; margin-top: 14px; border-left: 3px solid var(--teal); }
+.thesis-title { font-size: 11px; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.thesis p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+.thesis strong { color: #fff; }
+
+/* Score mini */
+.scores-mini { display: flex; gap: 16px; margin-top: 12px; }
+.sm-item { }
+.sm-label { font-size: 10px; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.sm-val { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; }
+.sm-val.high { color: var(--emerald); }
+.sm-val.med { color: var(--amber); }
+.sm-val.low { color: var(--text-3); }
+
+/* Hierarchy section */
+.tier-header { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; padding: 12px 16px; border-radius: 8px; }
+.tier-header .tier-icon { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.tier-header .tier-label { font-size: 16px; font-weight: 800; color: #fff; }
+.tier-header .tier-count { font-size: 12px; font-weight: 600; }
+.tier-header .tier-desc { font-size: 12px; color: var(--text-2); margin-left: auto; }
+.tier-best { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); }
+.tier-best .tier-icon { background: rgba(16,185,129,0.15); color: var(--emerald); }
+.tier-best .tier-count { color: var(--emerald); }
+.tier-flip { background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2); }
+.tier-flip .tier-icon { background: rgba(14,165,233,0.15); color: var(--sky); }
+.tier-flip .tier-count { color: var(--sky); }
+.tier-hold { background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.2); }
+.tier-hold .tier-icon { background: rgba(139,92,246,0.15); color: var(--violet); }
+.tier-hold .tier-count { color: var(--violet); }
+.tier-watch { background: rgba(100,116,139,0.08); border: 1px solid rgba(100,116,139,0.2); }
+.tier-watch .tier-icon { background: rgba(100,116,139,0.15); color: var(--text-3); }
+.tier-watch .tier-count { color: var(--text-3); }
+
+/* Compact deal row */
+.deal-row { display: grid; grid-template-columns: 1fr 100px 90px 90px; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 4px; font-size: 13px; }
+.deal-row:hover { border-color: var(--teal); }
+.deal-row .dr-title { font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deal-row .dr-title a { color: inherit; text-decoration: none; }
+.deal-row .dr-title a:hover { color: var(--teal); }
+.deal-row .dr-meta { font-size: 11px; color: var(--text-3); }
+.deal-row .dr-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--text); text-align: right; font-size: 12px; }
+.deal-row .dr-scores { display: flex; gap: 6px; justify-content: flex-end; }
+.dr-pill { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.dr-pill.spread { background: rgba(14,165,233,0.1); color: var(--sky); }
+.dr-pill.hold { background: rgba(139,92,246,0.1); color: var(--violet); }
+.dr-pill.verified { background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+.dr-pill.heuristic { background: rgba(100,116,139,0.1); color: var(--text-3); }
+.dr-pill.urban { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+.deal-row .dr-weakness { font-size: 11px; color: var(--amber); }
+
+/* Expandable weakness row */
+.deal-weakness { display: none; padding: 8px 16px 8px 32px; font-size: 12px; color: var(--text-3); background: var(--surface-2); border-radius: 0 0 8px 8px; margin-top: -5px; margin-bottom: 4px; border: 1px solid var(--border); border-top: none; }
+.deal-weakness.open { display: block; }
+
+/* Improvements */
+.improve-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.imp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.imp-card .imp-priority { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.imp-card .imp-priority.p1 { color: var(--rose); }
+.imp-card .imp-priority.p2 { color: var(--amber); }
+.imp-card .imp-priority.p3 { color: var(--sky); }
+.imp-card h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.imp-card p { font-size: 12px; color: var(--text-3); }
+.imp-card .imp-impact { font-size: 11px; font-weight: 600; color: var(--teal); margin-top: 8px; }
+
+/* Footer */
+.footer { padding: 32px 0; text-align: center; border-top: 1px solid var(--border); margin-top: 48px; }
+.footer p { font-size: 12px; color: var(--text-3); }
+
+@media (max-width: 700px) {
+  .pipeline { flex-direction: column; }
+  .improve-grid { grid-template-columns: 1fr; }
+  .deal-row { grid-template-columns: 1fr; gap: 4px; }
+  .deal-row .dr-price, .deal-row .dr-scores, .deal-row .dr-weakness { text-align: left; }
+  .tier-header .tier-desc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topglow"></div>
+
+<div class="container">
+
+<!-- HERO -->
+<div class="hero">
+  <h1>leilao<span>.ai</span></h1>
+  <p>Intelligence platform for Brazilian real estate auctions. Real data, automated pipeline, quantifiable alpha.</p>
+  <div class="hero-badge">Live demo - Data from April 8, 2026</div>
+</div>
+
+<!-- SECTION 1: THE PLANT -->
+<div class="section">
+  <div class="section-num">01 — The Plant</div>
+  <h2>Where the data comes from and how it flows</h2>
+  <p>Three public sources feed the plant. Every property passes through normalization, filtering, and scoring before it arrives here. This is what happened today:</p>
+
+  <div class="pipeline">
+    <div class="pipe-stage s1">
+      <div class="num">1,028</div>
+      <div class="label">Raw Ingestion</div>
+      <div class="sublabel">2 auction houses + 1 bank</div>
+    </div>
+    <div class="pipe-stage s2">
+      <div class="num">732</div>
+      <div class="label">Normalized</div>
+      <div class="sublabel">Deduplicated, unified schema</div>
+    </div>
+    <div class="pipe-stage s3">
+      <div class="num">202</div>
+      <div class="label">Qualified</div>
+      <div class="sublabel">Passed all filters</div>
+    </div>
+    <div class="pipe-stage s4">
+      <div class="num">5</div>
+      <div class="label">Selected</div>
+      <div class="sublabel">With investment thesis</div>
+    </div>
+  </div>
+
+  <h3 style="font-size:14px; color:#fff; margin: 20px 0 10px;">Active sources today</h3>
+  <div class="sources">
+    <div class="src-card">
+      <div class="src-name">Mega Leiloes</div>
+      <div class="src-detail">Auction house. Server-rendered HTML. Direct scraping. 1,384 total listings on site.</div>
+      <div class="src-count">438 scraped, 89 qualified</div>
+    </div>
+    <div class="src-card">
+      <div class="src-name">SuperBid Exchange</div>
+      <div class="src-detail">Auction marketplace. Next.js SPA. Data extracted from embedded __NEXT_DATA__ JSON. Includes reference values (appraised market price) for real spread calculation.</div>
+      <div class="src-count">90 scraped, 37 qualified</div>
+    </div>
+    <div class="src-card">
+      <div class="src-name">Caixa Economica Federal</div>
+      <div class="src-detail">Brazil's largest state bank. 2-step AJAX flow: POST for property IDs, then POST for HTML cards. 2,950 properties in SP alone. Street-level addresses enable geocoding for Layer 3. Verified discounts of 37-66%.</div>
+      <div class="src-count">500 scraped (SP focus), 76 qualified</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: FILTERS -->
+<div class="section">
+  <div class="section-num">02 — The Filters</div>
+  <h2>What criteria I applied and why</h2>
+  <p>From 1,028 raw listings, 732 survived normalization (duplicates removed, incomplete data discarded). Then I applied these hard filters:</p>
+
+  <div class="filter-box">
+    <div class="filter-row">
+      <span class="f-label">Price range</span>
+      <span class="f-value">R$ 100K — R$ 1M</span>
+      <span class="f-result">Reason: Large funds ignore this range. Less competition, higher possible spread.</span>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">Property type</span>
+      <span class="f-value">Commercial + Residential</span>
+      <span class="f-result">Eliminated: rural land, industrial, lots without construction</span>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">Strategy</span>
+      <span class="f-value">Flip-to-sale + Hold</span>
+      <span class="f-result">No repairs. Buy and resell as-is, or hold for rental income.</span>
+    </div>
+    <div class="filter-row">
+      <span class="f-label">Result</span>
+      <span class="f-value" style="font-family:'JetBrains Mono',monospace;">732 to 202 qualified (28%)</span>
+      <span class="f-result">66 flip | 136 hold</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: ALPHA -->
+<div class="section">
+  <div class="section-num">03 — The Alpha</div>
+  <h2>Where the edge is and where it is NOT yet</h2>
+
+  <div class="alpha-box">
+    <h3>Alpha layers — current status</h3>
+
+    <div class="alpha-item">
+      <div class="a-title">Layer 1: Source aggregation (ACTIVE)</div>
+      <div class="a-desc">Automated scraping of 2 auction houses. Nobody in Brazil aggregates this in a single place with a normalized schema. But this is just speed, not real alpha.</div>
+      <div class="a-status a-active">Operational — but it is only the foundation</div>
+    </div>
+
+    <div class="alpha-item">
+      <div class="a-title">Layer 2: Market comparables (ACTIVE — 84% coverage)</div>
+      <div class="a-desc">169 of 202 deals now have market comp data from 3 free sources: 60 from FIPE ZAP Index (official R$/m2 for 57 cities), 49 from property reference values (SuperBid + Caixa appraisals), 60 from Caixa city/state averages (146 cities). The comp filter exposes overpriced deals that look good under heuristic scoring. $0 cost.</div>
+      <div class="a-status a-active">Active — 84% of deals have real market data from FIPE ZAP + Caixa comps</div>
+    </div>
+
+    <div class="alpha-item">
+      <div class="a-title">Layer 3: Urban development zones (ACTIVE — 15 SP deals tagged)</div>
+      <div class="a-desc">Connected to GeoSampa WFS API (4,818 transformation zone polygons + 524 activated axes from São Paulo's Plano Diretor 2014). 15 SP deals geocoded and checked against Eixos de Estruturação da Transformação — 3 properties are INSIDE zones with legal permission for taller, denser, mixed-use development. 12 more within 1km. Hold value scores boosted up to +15 points for in-zone properties. Free, real-time, $0 cost.</div>
+      <div class="a-status a-active">Active — GeoSampa API live, SP deals tagged with urban development potential</div>
+    </div>
+
+    <div class="alpha-item">
+      <div class="a-title">Layer 4: Registry records (NOT ACTIVE)</div>
+      <div class="a-desc">Chain of ownership, liens, real transaction price history. Allows detecting clean titles vs. problematic ones before buying.</div>
+      <div class="a-status a-planned">Planned — exploring data providers (ONR, InfoSimples)</div>
+    </div>
+  </div>
+
+  <p style="color: var(--teal); font-weight: 600; font-size: 13px;">3 layers active. Layer 1: 3 sources, 1,028 raw properties. Layer 2: 84% coverage with real market comps ($0 cost, FIPE ZAP + Caixa). Layer 3: 14 SP deals tagged with urban development zone data from GeoSampa Plano Diretor API (3 inside transformation zones, 11 within 1km). Properties inside Eixos de Estruturação get +15 hold score — they can build taller, denser, and appreciate faster. Layer 4 (registry records) remains the last frontier.</p>
+</div>
+
+<!-- SECTION 4: TOP DEALS -->
+<div class="section">
+  <div class="section-num">04 — Top 5 Deals</div>
+  <h2>Top 5 deals with investment thesis</h2>
+  <p>From the 88 qualified, these are the 5 with the highest combined score. Each one has a justification for why it is here and why now.</p>
+
+  <div id="dealsContainer"></div>
+</div>
+
+<!-- SECTION 5: ALL DEALS HIERARCHY -->
+<div class="section">
+  <div class="section-num">05 — All Deals Ranked</div>
+  <h2>Every deal, hierarchically classified</h2>
+  <p>All 88 deals organized by tier. Each tier explains what qualifies a deal and what its weaknesses are. Click any row to see why it is in that tier.</p>
+
+  <div id="hierarchyContainer"></div>
+</div>
+
+<!-- SECTION 6: IMPROVEMENTS -->
+<div class="section">
+  <div class="section-num">06 — Roadmap</div>
+  <h2>What is missing for real alpha</h2>
+
+  <div class="improve-grid">
+    <div class="imp-card">
+      <div class="imp-priority p1">Priority 1</div>
+      <h4>Market comparables</h4>
+      <p>Scrape QuintoAndar or ZAP Imoveis for real price/sqm by neighborhood. This transforms the spread score from heuristic to quantitative.</p>
+      <div class="imp-impact">Impact: Converts every deal from "looks cheap" to "is X% below market"</div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-priority p1">Priority 1</div>
+      <h4>Caixa Economica</h4>
+      <p>Brazil's largest mortgage bank. Its AJAX endpoints are discovered but need session handling. Solving this doubles the inventory.</p>
+      <div class="imp-impact">Impact: +200-500 properties/day from the largest source</div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-priority p2">Priority 2</div>
+      <h4>Urban development plans</h4>
+      <p>Parse PDFs from SP and RJ Plano Diretor. Cross with locations. This is the alpha nobody has — locals know it intuitively but nobody aggregates it.</p>
+      <div class="imp-impact">Impact: Detect cheap properties near planned infrastructure</div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-priority p2">Priority 2</div>
+      <h4>Blocked auction houses + banks</h4>
+      <p>Sodre Santoro, BB, Itau, Santander returned 403. Need headless browser (Playwright) or residential proxies.</p>
+      <div class="imp-impact">Impact: +3 auction houses + 3 banks = full coverage</div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-priority p3">Priority 3</div>
+      <h4>Registry data</h4>
+      <p>Transaction history, titles, liens. Requires external provider (ONR, InfoSimples, BigDataCorp). May have cost.</p>
+      <div class="imp-impact">Impact: Eliminates legal risk — only buy clean titles</div>
+    </div>
+    <div class="imp-card">
+      <div class="imp-priority p3">Priority 3</div>
+      <h4>Diario Oficial (bankruptcy)</h4>
+      <p>Third source type: properties from companies in Chapter 11. Unstructured judicial PDFs. Requires NLP to extract data.</p>
+      <div class="imp-impact">Impact: Court-forced discount deals — the deepest spreads</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>leilao.ai — Demo generated April 8, 2026 — Pipeline: Mega Leiloes + SuperBid</p>
+</div>
+
+<script>
+(function() {
+  function loadData() {
+    var script = document.createElement('script');
+    script.src = 'data.js';
+    script.onload = function() {
+      var deals = window.DEAL_DATA || [];
+      renderTopDeals(deals);
+      renderHierarchy(deals);
+    };
+    document.head.appendChild(script);
+  }
+
+  function renderTopDeals(allDeals) {
+    var sorted = allDeals.slice().sort(function(a, b) { return (b.combined_score || 0) - (a.combined_score || 0); });
+    var top5 = sorted.slice(0, 5);
+    var container = document.getElementById('dealsContainer');
+
+    var theses = [
+      {
+        why: 'Commercial unit less than 1km from Allianz Parque (Palmeiras stadium), Agua Branca zone of SP. Second largest real estate development hub in SP after Faria Lima.',
+        whynow: '2nd judicial round — price already dropped ~25% from original valuation. The area has 4 planned metro projects (Line 6-Laranja). R$3,657/sqm is ~40% below the zone average (~R$6,000/sqm for commercial).',
+        risk: 'No verified comparables. The 40% spread is estimated, not calculated with QuintoAndar data.'
+      },
+      {
+        why: 'Commercial unit ON Avenida Paulista — the most prestigious office address in Brazil. 20sqm is small but the address is worth gold for independent professionals.',
+        whynow: '2nd round. At R$9,608/sqm it looks high, but units on Paulista sell at R$12,000-15,000/sqm. The real spread could be 20-35%. Constant demand due to the prestige of the location.',
+        risk: 'Very small area (20sqm) limits the buyer market. Need to verify the real price/sqm of the zone with QuintoAndar.'
+      },
+      {
+        why: 'Commercial set of 86sqm in Santana, north zone of SP. Area with high population density and deficit of medium-sized commercial spaces.',
+        whynow: '2nd round at R$3,823/sqm. Santana is a consolidated zone with stable demand. The Santana Metro already exists, guaranteeing accessibility. Ideal for hold + rental.',
+        risk: 'Santana does not have the same development plans as Agua Branca. The upside is more moderate — this is a hold, not a flip.'
+      },
+      {
+        why: 'Second unit on Avenida Paulista (26sqm, same tower as #2). Two units in the same tower = opportunity to buy both and combine or sell separately.',
+        whynow: '2nd round, same timing as unit 513. If you buy both you have 46sqm combined worth more than the sum of parts. R$9,570/sqm — same spread range as the previous one.',
+        risk: 'Same limitation: small area. The thesis of combining 2 units depends on winning both auctions.'
+      },
+      {
+        why: 'Mezzanine of 54sqm in downtown Sao Caetano do Sul — ABC Paulista city with the highest GDP per capita in Brazil. Consolidated commercial zone.',
+        whynow: '2nd round at R$7,660/sqm. Sao Caetano has zero favelas and the highest per capita income in the country. Constant commercial demand. The "sobreloja" (mezzanine) has lower price than regular units by perception, but usage is identical.',
+        risk: 'Rights over fractional ownership — need to verify exact legal status at the registry. Without Layer 4 active, this risk is not mitigated.'
+      }
+    ];
+
+    for (var i = 0; i < top5.length; i++) {
+      var d = top5[i];
+      var th = theses[i];
+      container.appendChild(buildDeal(d, i + 1, th));
+    }
+  }
+
+  function renderHierarchy(allDeals) {
+    var container = document.getElementById('hierarchyContainer');
+    var sorted = allDeals.slice().sort(function(a, b) { return (b.combined_score || 0) - (a.combined_score || 0); });
+
+    var tiers = [
+      { key: 'best', label: 'Best', count: 0, css: 'tier-best', icon: 'A',
+        desc: 'High spread + high hold value. Both axes above threshold.',
+        weakness: 'Scores are heuristic — no verified market comps. Praca info may be stale.' },
+      { key: 'flip', label: 'Flip', count: 0, css: 'tier-flip', icon: 'B',
+        desc: 'High spread score, lower hold value. Buy cheap, sell fast.',
+        weakness: 'Spread is estimated from praca round and auction type, not from real market data. Quick-sell assumptions untested.' },
+      { key: 'hold', label: 'Hold', count: 0, css: 'tier-hold', icon: 'C',
+        desc: 'High hold value, lower spread. Long-term appreciation play.',
+        weakness: 'Hold value is heuristic (state, property type, area). No rental yield data, no urban dev plans, no growth projections.' },
+      { key: 'watch', label: 'Watch', count: 0, css: 'tier-watch', icon: 'D',
+        desc: 'Below threshold on both axes. Not actionable yet.',
+        weakness: 'Low scores on both dimensions. May improve with real comps data — some could be mispriced by the heuristic.' }
+    ];
+
+    var buckets = {};
+    for (var t = 0; t < tiers.length; t++) { buckets[tiers[t].key] = []; }
+    for (var i = 0; i < sorted.length; i++) {
+      var dc = sorted[i].deal_class || 'watch';
+      if (!buckets[dc]) dc = 'watch';
+      buckets[dc].push(sorted[i]);
+    }
+
+    for (var t = 0; t < tiers.length; t++) {
+      var tier = tiers[t];
+      var deals = buckets[tier.key];
+      tier.count = deals.length;
+
+      // Tier header
+      var header = document.createElement('div');
+      header.className = 'tier-header ' + tier.css;
+
+      var icon = document.createElement('div');
+      icon.className = 'tier-icon';
+      icon.textContent = tier.icon;
+      header.appendChild(icon);
+
+      var labelDiv = document.createElement('div');
+      var labelSpan = document.createElement('span');
+      labelSpan.className = 'tier-label';
+      labelSpan.textContent = 'Tier ' + tier.icon + ': ' + tier.label;
+      labelDiv.appendChild(labelSpan);
+      var countSpan = document.createElement('span');
+      countSpan.className = 'tier-count';
+      countSpan.textContent = ' (' + tier.count + ' deals)';
+      labelDiv.appendChild(countSpan);
+      header.appendChild(labelDiv);
+
+      var descSpan = document.createElement('span');
+      descSpan.className = 'tier-desc';
+      descSpan.textContent = tier.desc;
+      header.appendChild(descSpan);
+
+      container.appendChild(header);
+
+      // Tier weakness callout
+      var weakBox = document.createElement('div');
+      weakBox.style.cssText = 'font-size:12px; color:var(--amber); padding:4px 16px 12px; margin-top:-4px;';
+      weakBox.textContent = 'Tier weakness: ' + tier.weakness;
+      container.appendChild(weakBox);
+
+      // Deal rows
+      for (var j = 0; j < deals.length; j++) {
+        var d = deals[j];
+        var row = document.createElement('div');
+        row.className = 'deal-row';
+        row.setAttribute('data-idx', t + '-' + j);
+
+        // Title + meta
+        var titleCell = document.createElement('div');
+        var titleLink = document.createElement('a');
+        titleLink.href = d.url || '#';
+        titleLink.target = '_blank';
+        titleLink.rel = 'noopener';
+        titleLink.textContent = d.title || 'Property';
+        var titleDiv = document.createElement('div');
+        titleDiv.className = 'dr-title';
+        titleDiv.appendChild(titleLink);
+        titleCell.appendChild(titleDiv);
+        var metaDiv = document.createElement('div');
+        metaDiv.className = 'dr-meta';
+        var metaParts = [];
+        if (d.city) metaParts.push(d.city);
+        if (d.state) metaParts.push(d.state);
+        if (d.area_sqm) metaParts.push(d.area_sqm + ' sqm');
+        if (d.praca) metaParts.push(d.praca + 'a praca');
+        metaDiv.textContent = metaParts.join(' | ');
+        titleCell.appendChild(metaDiv);
+        row.appendChild(titleCell);
+
+        // Price
+        var priceDiv = document.createElement('div');
+        priceDiv.className = 'dr-price';
+        priceDiv.textContent = 'R$ ' + formatNum(d.price_brl || 0);
+        row.appendChild(priceDiv);
+
+        // Scores
+        var scoresDiv = document.createElement('div');
+        scoresDiv.className = 'dr-scores';
+        var sp = document.createElement('span');
+        sp.className = 'dr-pill spread';
+        sp.textContent = 'S:' + (d.spread_score || 0);
+        scoresDiv.appendChild(sp);
+        var hp = document.createElement('span');
+        hp.className = 'dr-pill hold';
+        hp.textContent = 'H:' + (d.hold_value_score || 0);
+        scoresDiv.appendChild(hp);
+        if (d.discount_pct != null) {
+          var vp = document.createElement('span');
+          vp.className = 'dr-pill verified';
+          vp.textContent = d.discount_pct.toFixed(0) + '% off';
+          scoresDiv.appendChild(vp);
+        } else if (d.market_discount_pct != null) {
+          var mp = document.createElement('span');
+          if (d.market_discount_pct > 0) {
+            mp.className = 'dr-pill verified';
+            mp.textContent = d.market_discount_pct.toFixed(0) + '% below mkt';
+          } else {
+            mp.className = 'dr-pill heuristic';
+            mp.textContent = Math.abs(d.market_discount_pct).toFixed(0) + '% above mkt';
+          }
+          scoresDiv.appendChild(mp);
+        }
+        if (d.urban_dev_zone) {
+          var up = document.createElement('span');
+          up.className = 'dr-pill urban';
+          up.textContent = d.urban_dev_inside ? 'IN dev zone' : (d.neighborhood || 'Near') + ' +' + Math.round(d.urban_dev_boost);
+          scoresDiv.appendChild(up);
+        }
+        row.appendChild(scoresDiv);
+
+        // Individual weakness
+        var weakDiv = document.createElement('div');
+        weakDiv.className = 'dr-weakness';
+        weakDiv.textContent = getDealWeakness(d);
+        row.appendChild(weakDiv);
+
+        container.appendChild(row);
+      }
+    }
+  }
+
+  function getDealWeakness(d) {
+    var issues = [];
+    if (!d.praca) issues.push('No praca info');
+    if (!d.area_sqm) issues.push('No area data');
+    if (d.spread_score < 60) issues.push('Low spread (' + d.spread_score + ')');
+    if (d.hold_value_score < 50) issues.push('Low hold value (' + d.hold_value_score + ')');
+    if (d.auction_type === 'unknown') issues.push('Unknown auction type');
+    if (d.price_per_sqm && d.price_per_sqm > 8000) issues.push('High price/sqm');
+    if (!d.city) issues.push('No location');
+    if (d.state && d.state !== 'SP' && d.state !== 'RJ') issues.push('Outside SP/RJ core');
+    if (!d.auction_date) issues.push('No auction date');
+    if (issues.length === 0) issues.push('No verified comps (heuristic only)');
+    return issues.join(' | ');
+  }
+
+  function buildDeal(d, rank, thesis) {
+    var deal = document.createElement('div');
+    deal.className = 'deal';
+
+    var rankDiv = document.createElement('div');
+    rankDiv.className = 'deal-rank';
+    rankDiv.textContent = 'DEAL #' + rank;
+    deal.appendChild(rankDiv);
+
+    var h3 = document.createElement('h3');
+    var link = document.createElement('a');
+    link.href = d.url || '#';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = d.title || 'Property';
+    h3.appendChild(link);
+    deal.appendChild(h3);
+
+    var tags = document.createElement('div');
+    tags.className = 'deal-tags';
+    if (d.city && d.state) addTag(tags, d.city + ', ' + d.state, 'loc');
+    if (d.area_sqm) addTag(tags, d.area_sqm + ' m\u00B2', 'area');
+    addTag(tags, d.property_type, 'type');
+    if (d.praca) addTag(tags, d.praca + '\u00AA Pra\u00E7a', 'praca');
+    addTag(tags, d.source.replace(/_/g, ' '), '');
+    if (d.urban_dev_zone) {
+      addTag(tags, d.urban_dev_inside ? 'IN Plano Diretor zone' : 'Near dev zone (+' + Math.round(d.urban_dev_boost) + ')', 'urban');
+    }
+    deal.appendChild(tags);
+
+    var price = document.createElement('div');
+    price.className = 'deal-price';
+    price.textContent = 'R$ ' + formatNum(d.price_brl || 0);
+    if (d.price_per_sqm) {
+      var sqm = document.createElement('span');
+      sqm.className = 'sqm';
+      sqm.textContent = 'R$ ' + formatNum(d.price_per_sqm) + '/m\u00B2';
+      price.appendChild(sqm);
+    }
+    deal.appendChild(price);
+
+    var scores = document.createElement('div');
+    scores.className = 'scores-mini';
+    addScore(scores, 'Spread', d.spread_score);
+    addScore(scores, 'Hold', d.hold_value_score);
+    addScore(scores, 'Combined', d.combined_score);
+    if (d.discount_pct != null) {
+      var vItem = document.createElement('div');
+      vItem.className = 'sm-item';
+      var vLabel = document.createElement('div');
+      vLabel.className = 'sm-label';
+      vLabel.textContent = 'Verified';
+      vLabel.style.color = 'var(--emerald)';
+      var vVal = document.createElement('div');
+      vVal.className = 'sm-val high';
+      vVal.textContent = d.discount_pct.toFixed(0) + '%';
+      vItem.appendChild(vLabel);
+      vItem.appendChild(vVal);
+      scores.appendChild(vItem);
+    }
+    deal.appendChild(scores);
+
+    var thDiv = document.createElement('div');
+    thDiv.className = 'thesis';
+    var thTitle = document.createElement('div');
+    thTitle.className = 'thesis-title';
+    thTitle.textContent = 'Investment thesis';
+    thDiv.appendChild(thTitle);
+
+    var p1 = document.createElement('p');
+    var strong1 = document.createElement('strong');
+    strong1.textContent = 'Why this property: ';
+    p1.appendChild(strong1);
+    p1.appendChild(document.createTextNode(thesis.why));
+    thDiv.appendChild(p1);
+
+    var p2 = document.createElement('p');
+    p2.style.marginTop = '8px';
+    var strong2 = document.createElement('strong');
+    strong2.textContent = 'Why now: ';
+    p2.appendChild(strong2);
+    p2.appendChild(document.createTextNode(thesis.whynow));
+    thDiv.appendChild(p2);
+
+    var p3 = document.createElement('p');
+    p3.style.marginTop = '8px';
+    p3.style.color = 'var(--amber)';
+    var strong3 = document.createElement('strong');
+    strong3.textContent = 'Unmitigated risk: ';
+    p3.appendChild(strong3);
+    p3.appendChild(document.createTextNode(thesis.risk));
+    thDiv.appendChild(p3);
+
+    deal.appendChild(thDiv);
+    return deal;
+  }
+
+  function addTag(parent, text, cls) {
+    var t = document.createElement('span');
+    t.className = 'dtag ' + cls;
+    t.textContent = text;
+    parent.appendChild(t);
+  }
+
+  function addScore(parent, label, score) {
+    var item = document.createElement('div');
+    item.className = 'sm-item';
+    var lbl = document.createElement('div');
+    lbl.className = 'sm-label';
+    lbl.textContent = label;
+    var val = document.createElement('div');
+    val.className = 'sm-val ' + (score >= 75 ? 'high' : score >= 55 ? 'med' : 'low');
+    val.textContent = score;
+    item.appendChild(lbl);
+    item.appendChild(val);
+    parent.appendChild(item);
+  }
+
+  function formatNum(n) {
+    if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return Math.round(n).toLocaleString('pt-BR');
+    return String(Math.round(n));
+  }
+
+  loadData();
+})();
+</script>
+
+</body>
+</html>
